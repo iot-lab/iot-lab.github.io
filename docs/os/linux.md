@@ -22,7 +22,7 @@ The nodes of the sites that are not migrated yet still boot the
     <thead>
         <tr>
             <th scope="col">Node</th>
-            <th scope="col">IoT-LAB image</th>
+            <th scope="col">Default image</th>
             <th scope="col">System</th>
             <th scope="col">Platform</th>
             <th scope="col">Docker</th>
@@ -105,17 +105,39 @@ are not kept for the next experiment. The A8-M3 nodes don't run Docker.
 ## Your own image
 
 You can boot your own image on the open Linux nodes of an experiment: an
-OCI image on Docker Hub, built `FROM` the IoT-LAB image of the node type.
+OCI image on Docker Hub, built `FROM` the IoT-LAB base image of the node
+type.
 The [tutorial]({{ site.baseurl }}{% link learn/tutorials/linux/build-your-own-image.md %})
 goes through a first one.
 
 ### Build
 
-- Start `FROM` the IoT-LAB image of the node type (table above), at the
-  version of the site:
+- Start `FROM` the IoT-LAB base image of the node type, at the version of
+  the site:
+
+  <table class="table table-striped">
+      <thead>
+          <tr>
+              <th scope="col">Node</th>
+              <th scope="col">Base image</th>
+              <th scope="col">Platform</th>
+          </tr>
+      </thead>
+      <tbody>
+          <tr><th>IoT-LAB A8-M3, Raspberry Pi 4</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.0</code></td><td><code>linux/arm/v7</code></td></tr>
+          <tr><th>Raspberry Pi 5</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.0</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>NVIDIA Jetson Nano</th><td><code>fitiotlab/iot-lab-open-linux-jetson-nano:1.0.0</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>NVIDIA Jetson Orin</th><td><code>fitiotlab/iot-lab-open-linux-jetson-orin:1.0.0</code></td><td><code>linux/arm64</code></td></tr>
+      </tbody>
+  </table>
+
+  The base image has the system and what a node needs to work in IoT-LAB
+  (SSH, `/root/shared`, the tools of the co-microcontroller, Docker where
+  available), not the development tools of the default image: install the
+  packages your experiment needs.
 
   ```docker
-  FROM fitiotlab/iot-lab-open-linux-iotlab:1.0.0
+  FROM fitiotlab/iot-lab-open-linux-base:1.0.0
   RUN apt-get update \
       && apt-get install -y --no-install-recommends htop tcpdump \
       && rm -rf /var/lib/apt/lists/*

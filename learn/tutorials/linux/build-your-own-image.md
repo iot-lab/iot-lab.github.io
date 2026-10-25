@@ -32,11 +32,13 @@ EOF
 chmod +x rootfs/usr/local/bin/hello-iotlab
 ```
 
-and the `Dockerfile`, on top of the IoT-LAB image of the A8-M3 nodes, at
-the version of the sites:
+and the `Dockerfile`, on top of the IoT-LAB base image of the A8-M3 nodes,
+at the version of the sites. The base image has what a node needs in
+IoT-LAB (SSH, `/root/shared`, the tools of the M3), you add the packages
+of your experiment:
 
 ```docker
-FROM fitiotlab/iot-lab-open-linux-iotlab:1.0.0
+FROM fitiotlab/iot-lab-open-linux-base:1.0.0
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends htop tcpdump \
@@ -104,7 +106,7 @@ cat ~/.iot-lab/<experiment id>/log/user-image.log
 
 Common causes: a private repository, an image too large (4 GB to download,
 8 GB unpacked), another platform than `linux/arm/v7`, or another `FROM`
-image than the IoT-LAB one of the node type.
+image than the IoT-LAB base image of the node type.
 
 ## Other node types
 
@@ -113,8 +115,8 @@ image and platform:
 
 | Nodes | `FROM` | `--platform` |
 |---|---|---|
-| Raspberry Pi 4 | `fitiotlab/iot-lab-open-linux-iotlab:1.0.0` | `linux/arm/v7` |
-| Raspberry Pi 5 | `fitiotlab/iot-lab-open-linux-iotlab:1.0.0` | `linux/arm64` |
+| Raspberry Pi 4 | `fitiotlab/iot-lab-open-linux-base:1.0.0` | `linux/arm/v7` |
+| Raspberry Pi 5 | `fitiotlab/iot-lab-open-linux-base:1.0.0` | `linux/arm64` |
 | Jetson Nano | `fitiotlab/iot-lab-open-linux-jetson-nano:1.0.0` | `linux/arm64` |
 | Jetson Orin | `fitiotlab/iot-lab-open-linux-jetson-orin:1.0.0` | `linux/arm64` |
 
