@@ -51,6 +51,7 @@
     - title: Zephyr
     - title: FreeRTOS
     - title: MicroPython
+    - title: Linux
     - title: Yocto
 
 - title: Tools

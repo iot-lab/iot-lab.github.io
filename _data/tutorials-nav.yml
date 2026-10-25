@@ -39,3 +39,9 @@
     - title: MQTT-SN with public IPv6 network and A8-M3 nodes
       desc: Play with MQTT-SN on A8-M3 nodes running RIOT OS
       page: riot-mqtt-sn-a8-m3
+
+- title: Linux
+  pages:
+    - title: Build and boot your own Linux image
+      desc: Build a Linux image on top of the IoT-LAB one and boot it on A8-M3 nodes.
+      page: build-your-own-image

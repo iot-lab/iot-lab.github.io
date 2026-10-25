@@ -121,6 +121,10 @@ An example of experiment submission with 2 M3 nodes on Grenoble site with only o
 ``` bash
 $ iotlab-experiment submit -n profile_example -d 20 -l 2,archi=m3:at86rf231+site=grenoble,,profile1
 ```
+The open Linux nodes can boot your own Linux image, an image of Docker Hub built on top of the IoT-LAB one (see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})), with an `image=` association (CLI tools 3.4.0 or later):<br>
+``` bash
+$ iotlab-experiment submit -n image_example -d 20 -l grenoble,a8,1-2,image=docker.io/<you>/my-image:1
+```
 
 ##### Wait for an experiment
 

@@ -33,3 +33,10 @@
   img: logo-yocto.png
   short-desc: <strong>Yocto</strong> is an open-source project from the Linux Foundation which allows the creation of embedded Linux distributions.
   boards: [IoT-LAB A8-M3]
+
+- name: Linux
+  website: https://github.com/iot-lab/iot-lab-open-linux
+  img: logo-linux.png
+  # Tux: Larry Ewing (lewing@isc.tamu.edu), created with The GIMP
+  short-desc: The open <strong>Linux</strong> nodes boot Debian or Ubuntu images built with Docker, the IoT-LAB ones or your own.
+  boards: [IoT-LAB A8-M3]

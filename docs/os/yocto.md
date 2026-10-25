@@ -3,6 +3,12 @@ title: Yocto
 group: os
 ---
 
+The open Linux nodes are moving to Debian and Ubuntu images built with
+Docker, on which you can also boot your own image: see
+[Linux]({{ site.baseurl }}{% link docs/os/linux.md %}). This page describes the
+Yocto image, still booted by the nodes of the sites not migrated yet.
+{:.alert .alert-info}
+
 ## Description
 
 The Yocto Project is an open-source project which allows the creation of embedded Linux distributions. The project was announced by the Linux Foundation in 2010 and launched in March, 2011, in collaboration with 22 organizations. It uses a build system based on the [OpenEmbedded](https://www.openembedded.org/) (OE) project, which uses the BitBake tool, to construct complete Linux images. The BitBake and OE components combine together to form a reference build host, historically known as Poky. You can also build U-boot bootloader and Linux Kernel as well.
