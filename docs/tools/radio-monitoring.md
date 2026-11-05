@@ -145,6 +145,18 @@ The figures below illustrates some monitoring configurations:
 
 ## Sniffer monitoring
 
+You can follow the packets live, during the experiment:
+
+- in the web portal: with a sniffer profile, click `Radio sniffer` on the node in the view
+  of your running experiment. Each packet is a line, as with tshark: select one to see its
+  fields and its bytes. The filter matches the text of the lines. The panel keeps the last
+  5000 packets
+- in Wireshark, on your computer: `iotlab-ws-sniffer m3-1.grenoble | wireshark -k -i -`,
+  with [ws-cli-tools](https://github.com/iot-lab/ws-cli-tools)
+
+The files of the experiment keep all the packets. The packets are not stored in the
+database of the [streaming]({{ site.baseurl }}{% link docs/tools/monitoring-outputs.md %}).
+
 ### Create a monitoring profile
 
 You have two ways to create a monitoring `Profile`, the IoT-LAB Webportal or CLI command-line tools. In both cases you must create a Profile with a name, M3 architecture and the following configuration:

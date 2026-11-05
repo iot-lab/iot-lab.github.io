@@ -85,7 +85,8 @@ is down, streamed measures are lost.
 
 - the consumption is averaged over `-stream-period`, 100 ms by default (the `Period`
   of the streaming settings in the web portal); radio measures and events are sent as they come
-- the packets of the radio sniffer are not streamed
+- the packets of the radio sniffer are not streamed: see the
+  [live sniffer]({{ site.baseurl }}{% link docs/tools/radio-monitoring.md %}#sniffer-monitoring)
 - 50 streaming nodes at most per experiment
 - by default every measure of the profile is streamed; `-streams consumption event`
   selects some of them (`consumption`, `radio`, `event`)

@@ -23,6 +23,14 @@ Yocto, **now deprecated**, and you can boot your own image: an ordinary Docker i
 IoT-LAB one. See [Linux]({{ site.baseurl }}{% link docs/os/linux.md %}) and the
 [tutorial]({{ site.baseurl }}{% link learn/tutorials/linux/build-your-own-image.md %}).
 
+**Web shell and live sniffer.** Open a root shell on your open Linux nodes from the web portal,
+without SSH client or key, and follow the packets of the radio sniffer live in a
+tshark like view. Both are also available from your computer with
+[ws-cli-tools](https://github.com/iot-lab/ws-cli-tools): `iotlab-ws-shell` and
+`iotlab-ws-sniffer`, the latter for Wireshark. See
+[Linux]({{ site.baseurl }}{% link docs/os/linux.md %}#web-shell) and
+[Radio monitoring]({{ site.baseurl }}{% link docs/tools/radio-monitoring.md %}#sniffer-monitoring).
+
 **New nodes.** The [NVIDIA Jetson Nano]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-nano.md %})
 and [Jetson Orin]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-orin.md %}) are available
 in [Saclay]({{ site.baseurl }}{% link docs/deployment/saclay.md %}): GPU nodes, with Docker, as

@@ -99,6 +99,23 @@ filesystem. To have the same software on all the nodes now:
   `iotlab-ssh run-cmd "apt-get install -y <package>"`;
 - or put your programs and data in `~/shared`.
 
+## Web shell
+
+Open a root shell on a node without SSH client or key:
+
+- in the web portal, click `Open Shell` on the node in the view of your running experiment
+- from your computer, with [ws-cli-tools](https://github.com/iot-lab/ws-cli-tools):
+
+  ```bash
+  iotlab-ws-shell a8-1.grenoble
+  ```
+
+Each key goes to the shell, Ctrl-C included, and interactive programs such as `vi` or
+`top` work. The shell is closed at the end of the experiment, and after 30 minutes
+without activity. The shell uses a key of the testbed added to the node at the start of the
+experiment: removing it from `/root/.ssh/authorized_keys` or changing the ssh host keys
+stops the web shell for that experiment.
+
 ## Docker
 
 The Raspberry Pi and Jetson images run a Docker daemon. Each node gets an
