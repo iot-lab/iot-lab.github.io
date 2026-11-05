@@ -71,6 +71,18 @@ You can reset, debug and program the STM32 on JTAG through the FTDI2232H connect
 [<i class="far fa-file-pdf"/> Complete schematics](http://github.com/iot-lab/iot-lab/wiki/Docs/iot-lab-m3-schematics.pdf)<br>
 <small>* Note that the second UART on Open Node connector is not useable (wires RX an TX inversed).</small>
 
+## GPIO events
+
+The control node records timestamped events on two GPIO lines of the M3, on both edges. Select them in a monitoring profile, by name:
+
+| Line | M3 pin |
+|---|---|
+| `gpio1` | PA3 |
+| `gpio2` | PB9 |
+
+Use `gpio2` in a profile measuring the consumption: on the control node, `gpio1` shares an interrupt line with the consumption sensor, so **enabling `gpio1` stops the consumption measures** until the start of your next experiment.
+{: .text-warning }
+
 <!--## Testbed integration
 The Open Node connector gives access to 3 STM32/GPIO and the STM32/I2C. Two power lines are accessible on this connector :
   * a + 5.0 volts for the board power supply
