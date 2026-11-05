@@ -10,7 +10,7 @@ Your image is an ordinary Docker image, built on top of the IoT-LAB one
 and pushed to Docker Hub:
 
 ```docker
-FROM fitiotlab/iot-lab-open-linux-base:1.0.0
+FROM fitiotlab/iot-lab-open-linux-base:1.0.4
 RUN apt-get update && apt-get install -y --no-install-recommends htop \
     && rm -rf /var/lib/apt/lists/*
 ```

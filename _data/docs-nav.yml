@@ -8,6 +8,7 @@
     - title: Resources
     - title: IPv6
     - title: Workspaces
+    - title: Local testbed
 
 - title: Boards
   pages:
@@ -33,6 +34,8 @@
     - title: ESP32 LoPy4
     - title: ESP32-C6-DevKitC-1
     - title: Raspberry Pi Pico WH
+    - title: NVIDIA Jetson Nano
+    - title: NVIDIA Jetson Orin
     - title: Add new board
 
 - title: Deployment
@@ -62,6 +65,8 @@
     - title: Run Script
     - title: Consumption monitoring
     - title: Radio monitoring
+    - title: GPIO events
+    - title: Monitoring outputs
     - title: Websocket client
     - title: Serial aggregator
     - title: On-chip debugging

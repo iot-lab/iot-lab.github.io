@@ -105,3 +105,13 @@
     board-id: rpi-pico
     mcu-soc: RP2040
     radio: [Wifi, BLE, 802.15.4]
+-
+    name: NVIDIA Jetson Nano
+    board-id: jetson-nano
+    mcu-soc: Cortex A57, Maxwell GPU
+    radio: []
+-
+    name: NVIDIA Jetson Orin
+    board-id: jetson-orin
+    mcu-soc: Cortex A78AE, Ampere GPU
+    radio: []

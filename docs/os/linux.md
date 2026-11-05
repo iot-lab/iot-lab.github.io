@@ -13,7 +13,11 @@ repository: the same image you can pull, inspect and extend on your
 computer. You can also boot your own image, built on top of the IoT-LAB
 one, see [Your own image](#your-own-image).
 
-The nodes of the sites that are not migrated yet still boot the
+The images are Debian 13 (trixie), except on the NVIDIA Jetson nodes, which need
+the Ubuntu system of NVIDIA ([Jetson Nano]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-nano.md %}),
+[Jetson Orin]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-orin.md %})).
+
+The nodes of the sites that are not migrated yet still boot the deprecated
 [Yocto]({{ site.baseurl }}{% link docs/os/yocto.md %}) image.
 
 ## Images of the nodes
@@ -69,7 +73,7 @@ The nodes of the sites that are not migrated yet still boot the
 
 The images are on [Docker Hub](https://hub.docker.com/u/fitiotlab). Their
 version is the `org.iot-lab.linux-base.version` label; the sites run version
-`1.0.0`.
+`1.0.4`.
 
 On the A8-M3 nodes, the image provides the tools of the M3 co-microcontroller:
 `iotlab_flash`, `iotlab_reset`, `iotlab_debug`, and its serial port
@@ -124,10 +128,10 @@ goes through a first one.
           </tr>
       </thead>
       <tbody>
-          <tr><th>IoT-LAB A8-M3, Raspberry Pi 4</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.0</code></td><td><code>linux/arm/v7</code></td></tr>
-          <tr><th>Raspberry Pi 5</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.0</code></td><td><code>linux/arm64</code></td></tr>
-          <tr><th>NVIDIA Jetson Nano</th><td><code>fitiotlab/iot-lab-open-linux-jetson-nano:1.0.0</code></td><td><code>linux/arm64</code></td></tr>
-          <tr><th>NVIDIA Jetson Orin</th><td><code>fitiotlab/iot-lab-open-linux-jetson-orin:1.0.0</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>IoT-LAB A8-M3, Raspberry Pi 4</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.4</code></td><td><code>linux/arm/v7</code></td></tr>
+          <tr><th>Raspberry Pi 5</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>NVIDIA Jetson Nano</th><td><code>fitiotlab/iot-lab-open-linux-jetson-nano:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>NVIDIA Jetson Orin</th><td><code>fitiotlab/iot-lab-open-linux-jetson-orin:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
       </tbody>
   </table>
 
@@ -137,7 +141,7 @@ goes through a first one.
   packages your experiment needs.
 
   ```docker
-  FROM fitiotlab/iot-lab-open-linux-base:1.0.0
+  FROM fitiotlab/iot-lab-open-linux-base:1.0.4
   RUN apt-get update \
       && apt-get install -y --no-install-recommends htop tcpdump \
       && rm -rf /var/lib/apt/lists/*

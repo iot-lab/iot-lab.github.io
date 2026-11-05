@@ -24,7 +24,7 @@ Concerning the power consumption, only the global + 5 volts is monitored.
 
 ## Programming
 
-The Raspberry Pi 3 board run an embedded Linux that is built with [Yocto]({{ site.baseurl }}{% link docs/os/yocto.md %}). You can reset, debug and program the co-microcontroller. We provide in the Linux image scripts to perform these operations (i.e. `iotlab_<flash|reset|debug>`). This component allows also a UART link (i.e. `/dev/iotlab/<tty_co_microcontroller>`)
+The Raspberry Pi 3 board run an embedded Linux that is built with [Yocto]({{ site.baseurl }}{% link docs/os/yocto.md %}) (deprecated). You can reset, debug and program the co-microcontroller. We provide in the Linux image scripts to perform these operations (i.e. `iotlab_<flash|reset|debug>`). This component allows also a UART link (i.e. `/dev/iotlab/<tty_co_microcontroller>`)
 
 
 ## Schematics and Datasheets

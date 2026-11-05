@@ -4,6 +4,9 @@ group: tools
 description: Radio monitoring is an optional feature which measures the radio signal power (RSSI) or can be used as radio packet sniffer for IEEE 802.15.4. It refers to the Control Node dedicated hardware installed on the IoT-LAB node to enable the monitoring. It provides you an efficient passive monitoring solution which helps you to design IoT protocols or applications with radio communication. In this documentation you will learn how to create a Profile monitoring configuration and enable it for your experiment. Moreover you will figure out how to get and analyse the monitoring data.
 ---
 
+The OML format is deprecated: see [Monitoring outputs]({{ site.baseurl }}{% link docs/tools/monitoring-outputs.md %}) for the JSON lines files and the live streaming of the measures, in the web portal or with `-outputs`. The commands below use the default OML files.
+{:.alert .alert-warning}
+
 ## RSSI monitoring
 
 #### Create a monitoring profile

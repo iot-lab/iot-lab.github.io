@@ -4,6 +4,9 @@ group: deployment
 description: On the Saclay site, the nodes are deployed at Inria Saclay – Île-de-France, where they are spread across the basement and 1 room. Saclay site offers the most heterogeneous deployment, usefull for multi radio and interoperability scenarios.
 ---
 
+<!-- nodes and counts of the Jetson nodes to complete with the deployment -->
+The site also hosts NVIDIA [Jetson Nano]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-nano.md %}) and [Jetson Orin]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-orin.md %}) nodes.
+
 ## Topology
 The platform is distributed over the basement of the building and 1 room.
 

@@ -38,7 +38,7 @@ IoT-LAB (SSH, `/root/shared`, the tools of the M3), you add the packages
 of your experiment:
 
 ```docker
-FROM fitiotlab/iot-lab-open-linux-base:1.0.0
+FROM fitiotlab/iot-lab-open-linux-base:1.0.4
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends htop tcpdump \
@@ -69,7 +69,7 @@ Check the label:
     --format '{{ range .Image }}{{ index .Config.Labels "org.iot-lab.linux-base.version" }} {{ end }}'{% endraw %}
 ```
 
-It prints `1.0.0`, the version of the IoT-LAB image.
+It prints `1.0.4`, the version of the IoT-LAB image.
 
 ## Boot it
 
@@ -115,10 +115,10 @@ image and platform:
 
 | Nodes | `FROM` | `--platform` |
 |---|---|---|
-| Raspberry Pi 4 | `fitiotlab/iot-lab-open-linux-base:1.0.0` | `linux/arm/v7` |
-| Raspberry Pi 5 | `fitiotlab/iot-lab-open-linux-base:1.0.0` | `linux/arm64` |
-| Jetson Nano | `fitiotlab/iot-lab-open-linux-jetson-nano:1.0.0` | `linux/arm64` |
-| Jetson Orin | `fitiotlab/iot-lab-open-linux-jetson-orin:1.0.0` | `linux/arm64` |
+| Raspberry Pi 4 | `fitiotlab/iot-lab-open-linux-base:1.0.4` | `linux/arm/v7` |
+| Raspberry Pi 5 | `fitiotlab/iot-lab-open-linux-base:1.0.4` | `linux/arm64` |
+| Jetson Nano | `fitiotlab/iot-lab-open-linux-jetson-nano:1.0.4` | `linux/arm64` |
+| Jetson Orin | `fitiotlab/iot-lab-open-linux-jetson-orin:1.0.4` | `linux/arm64` |
 
 The Jetson images are Ubuntu: use the Ubuntu package names. On the
 Raspberry Pi and Jetson nodes, Docker runs too: your experiment can also

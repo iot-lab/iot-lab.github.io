@@ -3,11 +3,12 @@ title: Yocto
 group: os
 ---
 
-The open Linux nodes are moving to Debian and Ubuntu images built with
-Docker, on which you can also boot your own image: see
-[Linux]({{ site.baseurl }}{% link docs/os/linux.md %}). This page describes the
-Yocto image, still booted by the nodes of the sites not migrated yet.
-{:.alert .alert-info}
+The Yocto images are deprecated. The open Linux nodes boot Debian 13 (trixie)
+images built with Docker, or Ubuntu on the NVIDIA Jetson nodes, on which you
+can also boot your own image: see
+[Linux]({{ site.baseurl }}{% link docs/os/linux.md %}). This page only remains
+for the nodes of the sites not migrated yet.
+{:.alert .alert-warning}
 
 ## Description
 

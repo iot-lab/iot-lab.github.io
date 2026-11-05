@@ -31,7 +31,7 @@
 - name: Yocto
   website: https://www.yoctoproject.org
   img: logo-yocto.png
-  short-desc: <strong>Yocto</strong> is an open-source project from the Linux Foundation which allows the creation of embedded Linux distributions.
+  short-desc: <strong>Yocto</strong> (deprecated, replaced by the Debian images) is an open-source project from the Linux Foundation which allows the creation of embedded Linux distributions.
   boards: [IoT-LAB A8-M3]
 
 - name: Linux

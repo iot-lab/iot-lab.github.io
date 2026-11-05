@@ -4,6 +4,9 @@ group: tools
 description: Consumption monitoring is an optional feature which measures the energy usage of your experiment nodes. It refers to the Control Node dedicated hardware installed on the IoT-LAB node to enable the monitoring. It provides you an efficient passive monitoring solution which helps you to design IoT protocols or applications with low-power devices. In this documentation you will learn how to create a Profile monitoring configuration and enable it for your experiment. Moreover you will figure out how to get and analyse the monitoring data.
 ---
 
+The OML format is deprecated: see [Monitoring outputs]({{ site.baseurl }}{% link docs/tools/monitoring-outputs.md %}) for the JSON lines files and the live streaming of the measures, in the web portal or with `-outputs`. The commands below use the default OML files.
+{:.alert .alert-warning}
+
 ## Create a monitoring profile
 
 You have two ways to create a monitoring `Profile`, the IoT-LAB Webportal or CLI command-line tools. In both cases you must create a Profile with a name, M3 architecture and the following configuration:
@@ -14,7 +17,7 @@ You have two ways to create a monitoring `Profile`, the IoT-LAB Webportal or CLI
 
 These settings will give you a sampling period of `P = 8.244 ms * 4 * 2 = 65.95 ms`. View this section for [additional informations](#additional-informations).
 
-On the M3 and A8-M3 nodes, don't combine the consumption monitoring with events on `gpio1`: it stops the consumption measures. Use `gpio2`, see [GPIO events]({{ site.baseurl }}{% link docs/boards/iot-lab-m3.md %}#gpio-events).
+On the M3 and A8-M3 nodes, don't combine the consumption monitoring with events on `gpio1`: it stops the consumption measures. Use `gpio2`, see [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}).
 {: .text-warning }
 
 In the Webportal go to the [Resources Monitoring](https://www.iot-lab.info/testbed/resources/monitoring) page and click `New profile` button.

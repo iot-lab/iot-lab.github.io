@@ -40,10 +40,13 @@ experiment locally, on your computer.
 When you enable a monitoring profile (for radio sniffing or power consumption)
 in an experiment, all results of the monitoring are stored in a specific
 directory in your user home directory:
-- for radio sniffing: `~/.iot-lab/<exp_id>/radio`
+- for radio measures: `~/.iot-lab/<exp_id>/radio`
+- for radio sniffing: `~/.iot-lab/<exp_id>/sniffer`
 - for power consumption: `~/.iot-lab/<exp_id>/consumption`
+- for GPIO events: `~/.iot-lab/<exp_id>/event`
 
-The monitoring data are stored in the OML format.
+The files are in the JSON lines format, or the deprecated OML format, as chosen in the
+profile: see [monitoring outputs]({{ site.baseurl }}{% link docs/tools/monitoring-outputs.md %}).
 
 You can find more information on the different monitoring usage in the
 [consumption monitoring]({{ site.baseurl }}{% link docs/tools/consumption-monitoring.md %})

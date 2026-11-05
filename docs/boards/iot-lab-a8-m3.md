@@ -28,7 +28,7 @@ The final assembly has 256 MB of RAM. All these technical characteristics put th
 
 The IoT-LAB A8-M3 embed a clone of the IoT-LAB M3 object. As a result, it features the same sensors/actuators, as well as the same radio chip, enabling it to communicate wirelessly with other 802.15.4 objects within radio range. The M3 is linked to the A8 via the I2C data bus and the GPIO inputs/outputs. This M3 co-microcontroller can be programmed from the A8 through a USB/FTDI component (see [Programming](#programming)).
 
-The control node has the same limitation on GPIO events as on the [IoT-LAB M3]({{ site.baseurl }}{% link docs/boards/iot-lab-m3.md %}#gpio-events): enabling `gpio1` stops the consumption measures, use `gpio2` with them.
+The control node records timestamped events on two GPIO lines of the M3 co-microcontroller, see [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}).
 
 ## GPS
 A sub-set of the IoT-LAB A8-M3 boards are equipped with a [<i class="far fa-file-pdf"/> MAX-6Q]({{ site.baseurl }}{% link assets/misc/docs/iot-lab-a8/MAX-6_DataSheet.pdf %}) GPS module as extra option. The GPS signal reception allows using the GPS clock as a precise time synchronization mechanism under the microsecond. This feature allows to precisely draw the events timeline between boards equipped with GPS.

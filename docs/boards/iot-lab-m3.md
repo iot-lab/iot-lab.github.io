@@ -73,15 +73,7 @@ You can reset, debug and program the STM32 on JTAG through the FTDI2232H connect
 
 ## GPIO events
 
-The control node records timestamped events on two GPIO lines of the M3, on both edges. Select them in a monitoring profile, by name:
-
-| Line | M3 pin |
-|---|---|
-| `gpio1` | PA3 |
-| `gpio2` | PB9 |
-
-Use `gpio2` in a profile measuring the consumption: on the control node, `gpio1` shares an interrupt line with the consumption sensor, so **enabling `gpio1` stops the consumption measures** until the start of your next experiment.
-{: .text-warning }
+The control node records timestamped events on two GPIO lines of the M3: `gpio1` (PA3) and `gpio2` (PB9). See [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}), and use `gpio2` with the consumption monitoring.
 
 <!--## Testbed integration
 The Open Node connector gives access to 3 STM32/GPIO and the STM32/I2C. Two power lines are accessible on this connector :
