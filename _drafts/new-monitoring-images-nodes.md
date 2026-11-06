@@ -36,7 +36,4 @@ and [Jetson Orin]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-orin.md %}
 in [Saclay]({{ site.baseurl }}{% link docs/deployment/saclay.md %}): GPU nodes, with Docker, as
 open Linux nodes.
 
-**A testbed on your desk.** The [local testbed]({{ site.baseurl }}{% link docs/getting-started/local-testbed.md %})
-runs a small IoT-LAB on one Linux machine, with your own boards.
-
 Upgrade the CLI tools to use these features: `pip install -U iotlabcli`.
