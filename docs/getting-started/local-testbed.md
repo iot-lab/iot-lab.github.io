@@ -23,7 +23,7 @@ in the iot-lab-install repository. This page gives the overview.
 - a machine with Debian 12 or 13, or Ubuntu 24.04 or later, x86_64, with NetworkManager
 - Docker with the compose plugin, rsync, iptables, Ansible (ansible-core 2.15 or later)
 - an Ethernet interface for the nodes only, not connected to another network: the testbed
-  runs a DHCP server on it
+  runs a DHCP server on it. A USB adapter goes directly on the machine, not on a USB hub
 - an SSH key pair in `~/.ssh`
 - nodes and a switch
 
@@ -48,9 +48,13 @@ $ cd iot-lab-install
 $ ansible-galaxy collection install -r requirements.yml
 $ cp conf/local/local.yml.example conf/local/local.yml
 $ vi conf/local/local.yml        # interface of the nodes, nodes
-$ export ANSIBLE_CONFIG=conf/local/ansible.cfg
-$ ansible-playbook -K playbooks/local/setup.yml
+$ ./iotlab-local preflight       # what to fix first
+$ ./iotlab-local setup
 ```
+
+`./iotlab-local` is the front end of the testbed: it checks your machine, your configuration
+and your sudo password, runs the playbooks and says what failed, why and what to do. `setup` is
+safe to run again after a change of `conf/local/local.yml`.
 
 `conf/local/local.yml` lists your nodes:
 
@@ -65,11 +69,27 @@ nodes:
     cn_type: "no"
 ```
 
-Then write the SD card of a Raspberry Pi; the playbook prints the command to copy it:
+Then write the SD card of a Raspberry Pi, and check the testbed and its nodes once they boot:
 
 ``` bash
-$ ansible-playbook playbooks/local/sdcard.yml -e node=custom-1
+$ ./iotlab-local sdcard nrf52840dk-1 /dev/sdX
+$ ./iotlab-local check
 ```
+
+## Daily commands
+
+``` bash
+$ ./iotlab-local check [<node>]           # what doesn't work, and the fix
+$ ./iotlab-local stop [--force]           # refused with experiments, unless --force
+$ ./iotlab-local start
+$ ./iotlab-local logs <service> [-f]
+$ ./iotlab-local power <node> <action>    # on, off or cycle, with a PoE switch
+```
+
+All the output of a playbook is in `~/.local/share/iotlab-local/<playbook>.log`.
+
+To start from scratch, stop the testbed before deleting `iotlab_dir` and
+`~/.local/share/iotlab-local`: containers still running would keep their old passwords.
 
 ## Run an experiment
 
