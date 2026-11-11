@@ -16,8 +16,9 @@ well as a full IPv6 network protocol stack including the latest standards of the
 IETF for connecting constrained systems to the Internet (6LoWPAN, IPv6, RPL, TCP
 and UDP).
 
-Documentation on RIOT is available either on [the online docs](https://doc.riot-os.org)
-or on the [GitHub wiki](https://github.com/RIOT-OS/RIOT/wiki).
+Documentation on RIOT is available in [the guides](https://guide.riot-os.org),
+[the API documentation](https://api.riot-os.org) and on the
+[GitHub wiki](https://github.com/RIOT-OS/RIOT/wiki).
 
 Good RIOT tutorials are also available on GitHub:
 - [The RIOT course](https://github.com/riot-os/riot-course)
