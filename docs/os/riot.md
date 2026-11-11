@@ -26,11 +26,12 @@ Good RIOT tutorials are also available on GitHub:
 
 ## Compilation from IoT-LAB SSH frontend
 
-With recent versions of RIOT (2018.01+), the default version of the GNU
-Toolchain for ARM (4.9) doesn't work.
+The SSH frontends provide the GNU Arm Embedded Toolchain 10.3-2021.10
+(GCC 10.3), the toolchain used by the continuous integration of RIOT to
+build RIOT 2026.10.
 
-RIOT recommends to use 7.2+. Before building any RIOT firmware on an SSH
-frontend, ensure RIOT related environment variables are correctly set with:
+Before building any RIOT firmware on an SSH frontend, ensure RIOT related
+environment variables are correctly set with:
 
 ```sh
 source /opt/riot.source
@@ -62,9 +63,9 @@ Get the RIOT release onto the embedded Linux environment.
 
 Start  the network from the embedded node, using the serial link to the co-microcontroller, which has to run a border router firmware:
 ```bash
-make -C <path-to-riot>/tools/uhcpd clean all
-make -C <path-to-riot>/tools/ethos clean all
-cd <path-to-riot>/tools/ethos
+make -C <path-to-riot>/dist/tools/uhcpd clean all
+make -C <path-to-riot>/dist/tools/ethos clean all
+cd <path-to-riot>/dist/tools/ethos
 ./start_network.sh <device> tap0 fd00::1/64
 ```
 - <device> refers to the local device serial link; for example, for IoT-LAB A8-M3 boards the M3 co-microcontroller's serial link is `/dev/ttyA8_M3`
