@@ -6,12 +6,11 @@ group: os
 ## Description
 
 The open Linux nodes of IoT-LAB (the IoT-LAB A8-M3 boards, and the Raspberry
-Pi and NVIDIA Jetson nodes where a site deploys them) boot a Debian or
-Ubuntu system over the network. The root filesystem is an OCI image, built
-with Docker by the [iot-lab-open-linux](https://github.com/iot-lab/iot-lab-open-linux)
-repository: the same image you can pull, inspect and extend on your
-computer. You can also boot your own image, built on top of the IoT-LAB
-one, see [Your own image](#your-own-image).
+Pi and NVIDIA Jetson nodes) boot a Debian or Ubuntu system over the network.
+The root filesystem is an OCI image, built with Docker
+(see [iot-lab-open-linux](https://github.com/iot-lab/iot-lab-open-linux)):
+the same image you can pull, inspect and extend on your computer. You can also
+boot your own image, built on top of the IoT-LAB one, see [Your own image](#your-own-image).
 
 The images are Debian 13 (trixie), except on the NVIDIA Jetson nodes, which need
 the Ubuntu system of NVIDIA ([Jetson Nano]({{ site.baseurl }}{% link docs/boards/nvidia-jetson-nano.md %}),
@@ -112,9 +111,7 @@ Open a root shell on a node without SSH client or key:
 
 Each key goes to the shell, Ctrl-C included, and interactive programs such as `vi` or
 `top` work. The shell is closed at the end of the experiment, and after 30 minutes
-without activity. The shell uses a key of the testbed added to the node at the start of the
-experiment: removing it from `/root/.ssh/authorized_keys` or changing the ssh host keys
-stops the web shell for that experiment.
+without activity.
 
 ## Docker
 
