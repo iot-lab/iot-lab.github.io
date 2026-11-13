@@ -43,7 +43,7 @@ partition this ROM memory in order to download and store different versions of t
 3 LEDs (red, green and orange) are connected to the MCU via the digital inputs/outputs. Usually, these are used to notify of MCU actions or application states. Even if you use the boards remotely, do not hesitate to use the LEDs as usual; it sometimes gives us an interesting visual feedback of users activity, like this one observed in 2017.
 
 <div class="col col-lg-6 offset-lg-3">
-    <video autoplay muted loop class="embed-responsive-item" width="100%">
+    <video autoplay muted loop width="100%">
       <source src="{{ '/assets/images/docs/boards/iot-lab-m3/' | relative_url }}bradbury.mp4" type="video/mp4">
       <img src="{{ 'assets/images/docs/boards/iot-lab-m3/' | relative_url }}bradbury.jpg" class="img-thumbnail">
     </video>

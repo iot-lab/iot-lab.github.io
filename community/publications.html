@@ -7,7 +7,7 @@ title: Publications
 <section>
     {% include quote-iotlab.html %}
 
-    <h2 id="publications">Publications using/citing IoT-LAB <small><span class="badge badge-light float-right">{{ site.data.publications.references | size }}</span></small></h2>
+    <h2 id="publications">Publications using/citing IoT-LAB <small><span class="badge text-bg-light float-end">{{ site.data.publications.references | size }}</span></small></h2>
 
     <p class="lead">We used Google Scholar to search and list the works that have used IoT-LAB (see <a href="https://scholar.google.com/citations?user=RLklob4AAAAJ">our profile</a>).</p>
 
@@ -17,7 +17,7 @@ title: Publications
     {% for year in years %}
         {% assign publis = site.data.publications.references | where_exp: "item", "item.issued.first.year == year" %}
         {% assign cpt = cpt | plus: publis.size %}
-    <h3 class="border-bottom">{{ year }} <small><span class="badge badge-light float-right">{{ publis.size }}</span></small></h3>
+    <h3 class="border-bottom">{{ year }} <small><span class="badge text-bg-light float-end">{{ publis.size }}</span></small></h3>
     <ul>
         {% for publi in publis %}
         <li>
@@ -36,7 +36,7 @@ title: Publications
                         {{ publi.volume }}
                     </cite>
                     {% endif %}
-                    <small><span class="badge badge-secondary"><i class="fas fa-tag"></i> {{ publi.type }}</span></small><br>
+                    <small><span class="badge text-bg-secondary"><i class="fas fa-tag"></i> {{ publi.type }}</span></small><br>
                 </footer>
             </blockquote>
         </li>
@@ -46,7 +46,7 @@ title: Publications
 
     {% assign publis = site.data.publications.references | where_exp: "item", "item.issued == nil" %}
     {% assign cpt = cpt | plus: publis.size %}
-    <h3 class="border-bottom">Undated <small><span class="badge badge-light float-right">{{ publis.size }}</span></small></h3>
+    <h3 class="border-bottom">Undated <small><span class="badge text-bg-light float-end">{{ publis.size }}</span></small></h3>
     <ul>
         {% for publi in publis %}
         <li>
@@ -65,7 +65,7 @@ title: Publications
                         {{ publi.volume }}
                     </cite>
                     {% endif %}
-                    <small><span class="badge badge-secondary"><i class="fas fa-tag"></i> {{ publi.type }}</span></small><br>
+                    <small><span class="badge text-bg-secondary"><i class="fas fa-tag"></i> {{ publi.type }}</span></small><br>
                 </footer>
             </blockquote>
         </li>

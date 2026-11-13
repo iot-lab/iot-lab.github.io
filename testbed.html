@@ -8,7 +8,7 @@ layout:
     </head>
     <body>
         <header>
-            <nav class="navbar navbar-expand navbar-light bg-white border-bottom d-flex flex-column flex-md-row justify-content-center">
+            <nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center">
                     <div>
                         <a class="navbar-brand" href="{{ '/' | relative_url }}">
                             <img src="{{ "/assets/images/logo-iotlab.png" | relative_url }}" alt="FIT IoT-LAB" style="height: 27px;">
@@ -28,18 +28,18 @@ layout:
                         </a>
                         {% endfor%}
                     </div>
-                    <div class="navbar-nav ml-md-auto">
-                        <div class="btn-group mr-1" role="group">
-                            <a href="#" role="button" class="btn btn-warning" data-toggle="tooltip" data-placement="bottom" title="All experiments"><i class="fas fa-flask"></i></a>
-                            <a href="#" role="button" class="btn btn-warning" data-toggle="tooltip" data-placement="bottom" title="Manage users"><i class="fas fa-users"></i></a>
+                    <div class="navbar-nav ms-md-auto">
+                        <div class="btn-group me-1" role="group">
+                            <a href="#" role="button" class="btn btn-warning" data-bs-toggle="tooltip" data-bs-placement="bottom" title="All experiments"><i class="fas fa-flask"></i></a>
+                            <a href="#" role="button" class="btn btn-warning" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Manage users"><i class="fas fa-users"></i></a>
                         </div>
                         <div class="btn-group" role="group">
-                            <a href="#" role="button" class="btn btn-primary active" data-toggle="tooltip" data-placement="bottom" title="My experiments"><i class="fas fa-flask"></i></a>
-                            <a href="#" role="button" class="btn btn-primary" data-toggle="tooltip" data-placement="bottom" title="New experiment"><i class="fas fa-plus"></i></a>
-                            <a href="#" role="button" class="btn btn-primary" data-toggle="tooltip" data-placement="bottom" title="My resources"><i class="fas fa-folder-open"></i></a>
-                            <a href="#" role="button" class="btn btn-primary" data-toggle="tooltip" data-placement="bottom" title="Testbed status"><i class="fas fa-tasks"></i></a>
-                            <a href="#" role="button" class="btn btn-primary" data-toggle="tooltip" data-placement="bottom" data-html="true" title="Account: <b>biloute</b>"><i class="fas fa-user"></i></a>
-                            <a href="#" role="button" class="btn btn-primary" data-toggle="tooltip" data-placement="bottom" title="Log out"><i class="fas fa-sign-out-alt"></i></a>
+                            <a href="#" role="button" class="btn btn-primary active" data-bs-toggle="tooltip" data-bs-placement="bottom" title="My experiments"><i class="fas fa-flask"></i></a>
+                            <a href="#" role="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="New experiment"><i class="fas fa-plus"></i></a>
+                            <a href="#" role="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="My resources"><i class="fas fa-folder-open"></i></a>
+                            <a href="#" role="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Testbed status"><i class="fas fa-tasks"></i></a>
+                            <a href="#" role="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" title="Account: <b>biloute</b>"><i class="fas fa-user"></i></a>
+                            <a href="#" role="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Log out"><i class="fas fa-sign-out-alt"></i></a>
                         </div>
                     </div>
             </nav>

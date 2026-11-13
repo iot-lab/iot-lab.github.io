@@ -64,7 +64,7 @@ The different tools of the testbed allow to browse them.
 From the [webportal](https://www.iot-lab.info/testbed), the Testbed Status page displays a list in a table that can be filtered by site, architecture and status.
 
 <div class="col col-lg-10 offset-lg-1">
-    <video autoplay muted loop class="embed-responsive-item" width="100%">
+    <video autoplay muted loop width="100%">
       <source src="{{ 'assets/images/docs/' | relative_url }}resources-properties.mp4" type="video/mp4">
       <img src="{{ 'assets/images/docs/' | relative_url }}resources-properties.png" class="img-thumbnail">
     </video>
@@ -72,7 +72,7 @@ From the [webportal](https://www.iot-lab.info/testbed), the Testbed Status page 
 
 The **view on site map** link allows to show them also in an interactive 3D view, helping a lot in understanding or choosing a physical topology.  
 <div class="col col-lg-10 offset-lg-1">
-    <video autoplay muted loop playsinline class="embed-responsive-item" width="100%">
+    <video autoplay muted loop playsinline width="100%">
       <source src="{{ 'assets/images/docs/' | relative_url }}resources-3dmap.mp4" type="video/mp4">
       <img src="{{ 'assets/images/docs/' | relative_url }}resources-3dmap.png" class="img-thumbnail">
     </video>
@@ -80,7 +80,7 @@ The **view on site map** link allows to show them also in an interactive 3D view
 
 A second tab allows to show a Gantt chart representation of selected resources, helping to show experimentation scheduled and resources mobilized.
 <div class="col col-lg-10 offset-lg-1">
-    <video autoplay muted loop playsinline class="embed-responsive-item" width="100%">
+    <video autoplay muted loop playsinline width="100%">
       <source src="{{ 'assets/images/docs/' | relative_url }}resources-activity.mp4" type="video/mp4">
       <img src="{{ 'assets/images/docs/' | relative_url }}resources-activity.png" class="img-thumbnail">
     </video>

@@ -17,18 +17,18 @@ layout: docs
           <th>deployment</th>
       </tr>
       <tr>
-          <td><span class="badge badge-primary text-monospace">{{ board.board-id }}</span></td>
+          <td><span class="badge text-bg-primary font-monospace">{{ board.board-id }}</span></td>
 	  {% if board.radio.size > 0 %}
           <td>
               {% for radio in board.radio %}
-              <span class="badge badge-pill badge-secondary">{{ radio }}</span>
+              <span class="badge rounded-pill text-bg-secondary">{{ radio }}</span>
               {% endfor %}
           </td>
 	  {% endif %}
 	  {% if os_support.size > 0 %}
           <td>
               {% for os in os_support %}
-              <a class="badge badge-info" href="{{ '/docs/os/' | relative_url }}{{ os.name | slugify }}">{{ os.name }}</a>
+              <a class="badge text-bg-info" href="{{ '/docs/os/' | relative_url }}{{ os.name | slugify }}">{{ os.name }}</a>
               {% endfor %}
           </td>
 	  {% endif %}
@@ -36,7 +36,7 @@ layout: docs
               {% for loc in site.data.deployments %}
               {% assign deployment = loc.deployment | where: "board", page.board | first %}
               {% if deployment %}
-              <a class="badge badge-light" href="{{ '/docs/deployment/' | relative_url }}{{ loc.site | slugify }}">{{ loc.site }} <span class="badge badge-info">{{ deployment.number }}</span></a>
+              <a class="badge text-bg-light" href="{{ '/docs/deployment/' | relative_url }}{{ loc.site | slugify }}">{{ loc.site }} <span class="badge text-bg-info">{{ deployment.number }}</span></a>
               {% endif %}
               {% endfor %}
           </td>

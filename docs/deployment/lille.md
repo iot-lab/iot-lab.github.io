@@ -40,8 +40,8 @@ Here is the distribution of nodes per floor:
 * Dedicated room (2nd floor): <tt>m3-[130-256], firefly[9-11], dwm1001-[1-14]</tt>
 
 
-<div class="mb-3 embed-responsive embed-responsive-16by9">
-  <iframe class="embed-responsive-item" width="560" height="315" src="https://www.youtube.com/embed/kh6pTG5wgec" allowfullscreen></iframe>
+<div class="mb-3 ratio ratio-16x9">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/kh6pTG5wgec" allowfullscreen></iframe>
 </div>
 
 <div class="row">

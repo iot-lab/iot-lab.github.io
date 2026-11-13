@@ -12,7 +12,7 @@ style: reduced
 {% endfor %}
 
 <!-- Pagination links -->
-<div class="btn-group btn-block" role="group">
+<div class="btn-group w-100" role="group">
   {% if paginator.next_page %}
     <a href="{{ site.baseurl }}{{ paginator.next_page_path }}" role="button" class="btn btn-lg btn-outline-secondary">Older</a>
   {% endif %}

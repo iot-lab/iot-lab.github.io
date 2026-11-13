@@ -9,7 +9,7 @@ style: fullwidth
             <h1 class="display-3 mb-5">{{ site.description}}</h1>
             <img src="{{ '/assets/images/logo-iotlab.png' | relative_url }}"
                  alt="IoT-LAB" class="d-block mx-auto mb-2" style="max-height: 80px;">
-            <div class="d-inline-block mb-6 text-left">
+            <div class="d-inline-block mb-6 text-start">
                 <p class="lead mb-1">a precursor infrastructure of SLICES-FR, the french node of SLICES-RI</p>
                 <img src="{{ '/assets/images/slices-ri_white.png' | relative_url }}"
                             alt="SLICES-RI" class="d-block mx-auto mb-5">
@@ -21,7 +21,7 @@ style: fullwidth
 </section>
 
 <!-- Key numbers -->
-<section class="bg-light">
+<section class="bg-body-tertiary">
     <div class="container py-5">
         <h1 class="display-4 py-5 text-center">Used by a large part of the IoT community around the world.</h1>
         <div class="row justify-content-center pb-5">
@@ -141,7 +141,7 @@ style: fullwidth
 </section>
 
 <!-- Multi-radio -->
-<section class="bg-light py-5">
+<section class="bg-body-tertiary py-5">
     <div class="container py-5">
         <div class="mb-5">
             <h1 class="display-2 text-muted text-center mb-0"><strong>Multi-radio</strong></h1>
@@ -231,7 +231,7 @@ style: fullwidth
                         <h5 class="card-title"><a href="{{ '/docs/boards/' | relative_url }}{{ board.name | slugify }}"{% unless board.name contains "IoT-LAB" %} class="text-reset"{% endunless %}>{{ board.name}}</a></h5>
                         <p class="card-text">
                         {% for radio in board.radio %}
-                            <span class="badge badge-pill badge-{{ color-style }}" href="#">{{ radio }}</span>
+                            <span class="badge rounded-pill text-bg-{{ color-style }}" href="#">{{ radio }}</span>
                         {% endfor %}
                         </p>
                     </div>
@@ -275,11 +275,11 @@ style: fullwidth
                 </div>
                 {% assign iotlab-support = os.boards | where_exp:"item", "item contains 'IoT-LAB'" %}
                 {% if iotlab-support.size > 0 %}
-                <div class="card-footer w-100 badge badge-primary">
+                <div class="card-footer w-100 badge text-bg-primary">
                     IoT-LAB board support
                     {% for board in iotlab-support %}
                     <a href="{{ '/docs/boards/' | relative_url }}{{ board | slugify }}">
-                      <span class="badge badge-light">{{ board }}</span>
+                      <span class="badge text-bg-light">{{ board }}</span>
                     </a>
                     {% endfor %}
                 </div>
@@ -330,7 +330,7 @@ style: fullwidth
 </section>
 
 <!-- bottom links -->
-<section class="bg-light">
+<section class="bg-body-tertiary">
     <div class="row m-0">
         <div class="col-md-4 p-5 border border-white">
             <i class="mb-2 text-primary fas fa-book fa-2x"></i>

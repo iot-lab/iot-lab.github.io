@@ -67,8 +67,8 @@ This environment is the original Strasbourg IoT-LAB deployment.
     </div>
 </div>
 
-<div class="embed-responsive embed-responsive-16by9">
-<iframe class="embed-responsive-item" width="560" height="315" src="https://www.youtube.com/embed/JC385RAqoiY" allowfullscreen></iframe>
+<div class="ratio ratio-16x9">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/JC385RAqoiY" allowfullscreen></iframe>
 </div>
 
 ## Smart Building deployment
@@ -112,6 +112,6 @@ This environment is named **iBat** for **i**ntelligent **Bat**iment. Started in 
     </div>
 </div>
 
-<div class="embed-responsive embed-responsive-16by9">
-<iframe class="embed-responsive-item" width="560" height="315" src="https://www.youtube.com/embed/mQS4kv-tJ2A" allowfullscreen></iframe>
+<div class="ratio ratio-16x9">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/mQS4kv-tJ2A" allowfullscreen></iframe>
 </div>

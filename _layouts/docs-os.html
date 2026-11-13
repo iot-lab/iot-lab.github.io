@@ -4,7 +4,7 @@ layout: docs
 {% assign os = site.data.oses | where: "name", page.title %}
 {% assign os = os.first %}
 
-<div class="col-3 float-right">
+<div class="col-3 float-end">
     {% if os.img %}
     <img class="img-thumbnail p-2" src="{{ '/assets/images/oses/' | relative_url}}{{ os.img }}"/><br>
     {% endif %}
@@ -20,7 +20,7 @@ layout: docs
     {% assign sorted_boards = os.boards | sort_natural %}
     {% for board in sorted_boards %}
     {% capture color-style %}{% if board contains "IoT-LAB"%}primary{% else %}secondary{% endif %}{% endcapture %}
-    <a class="badge badge-{{ color-style }}" href="{{ '/docs/boards/' | relative_url }}{{ board | slugify }}">{{ board }}</a>
+    <a class="badge text-bg-{{ color-style }}" href="{{ '/docs/boards/' | relative_url }}{{ board | slugify }}">{{ board }}</a>
     {%- endfor -%}
 </p>
 {% endif %}

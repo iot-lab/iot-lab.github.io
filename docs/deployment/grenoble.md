@@ -50,8 +50,8 @@ Here is the distribution of nodes:
 
 See the video and photos below to visit the deployment across the building.
 
-<div class="embed-responsive embed-responsive-16by9">
-  <iframe class="embed-responsive-item" width="560" height="315" src="https://www.youtube.com/embed/xxNPQyY-xzw" allowfullscreen></iframe>
+<div class="ratio ratio-16x9">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/xxNPQyY-xzw" allowfullscreen></iframe>
 </div>
 
 <div class="row mb-3">
