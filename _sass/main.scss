@@ -41,6 +41,24 @@ header [role="toolbar"] .btn i {
   object-fit: cover;
 }
 
+/* links of Bootstrap 4: underlined on hover only, and never on the
+   components it exempted (buttons, navigation, badges, list groups, pages);
+   Bootstrap 5 underlines every link */
+a {
+    text-decoration: none;
+}
+
+a:not(.btn, .nav-link, .navbar-brand, .dropdown-item, .list-group-item, .badge, .page-link, .card-link):hover {
+    text-decoration: underline;
+}
+
+/* footer of a blockquote inside it, as in Bootstrap 4: Bootstrap 5 puts it
+   after the blockquote and pulls it up 1rem, over the text */
+.blockquote .blockquote-footer {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
 /* text-justify of Bootstrap 4, dropped by Bootstrap 5 */
 .text-justify {
     text-align: justify !important;
