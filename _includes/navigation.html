@@ -1,7 +1,10 @@
-<nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center px-3">
+<nav class="navbar navbar-expand bg-body border-bottom d-flex flex-column flex-md-row justify-content-center px-3">
         <div>
             <a class="navbar-brand" href="{{ "/" | relative_url "" }}">
-                <img src="{{ "/assets/images/logo-iotlab.png" | relative_url }}" alt="FIT IoT-LAB" style="height: 27px;">
+                <picture>
+                    <source srcset="{{ "/assets/images/logo-iotlab-dark.png" | relative_url }}" media="(prefers-color-scheme: dark)">
+                    <img src="{{ "/assets/images/logo-iotlab.png" | relative_url }}" alt="FIT IoT-LAB" style="height: 27px;">
+                </picture>
             </a>
         </div>
         <div class="navbar-nav">

@@ -1,5 +1,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<script>
+    // the color mode of the system, light or dark, as on the web portal: set
+    // before the page is drawn, and again when the system changes it
+    (function () {
+        var dark = window.matchMedia('(prefers-color-scheme: dark)')
+        function apply () {
+            document.documentElement.setAttribute('data-bs-theme', dark.matches ? 'dark' : 'light')
+        }
+        apply()
+        dark.addEventListener('change', apply)
+    })()
+</script>
 <meta name="description" content="{{ page.description | default: site.description }}">
 <meta name="generator" content="Jekyll v{{ jekyll.version }}">
 

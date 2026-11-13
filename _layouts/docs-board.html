@@ -36,7 +36,7 @@ layout: docs
               {% for loc in site.data.deployments %}
               {% assign deployment = loc.deployment | where: "board", page.board | first %}
               {% if deployment %}
-              <a class="badge text-bg-light" href="{{ '/docs/deployment/' | relative_url }}{{ loc.site | slugify }}">{{ loc.site }} <span class="badge text-bg-info">{{ deployment.number }}</span></a>
+              <a class="badge bg-body-tertiary text-body" href="{{ '/docs/deployment/' | relative_url }}{{ loc.site | slugify }}">{{ loc.site }} <span class="badge text-bg-info">{{ deployment.number }}</span></a>
               {% endif %}
               {% endfor %}
           </td>

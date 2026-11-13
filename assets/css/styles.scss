@@ -1,6 +1,8 @@
 ---
 ---
 @import "atom-one-light.css";
+// the code in dark mode, as the theme (it follows the system)
+@import "atom-one-dark.css" (prefers-color-scheme: dark);
 @import "main";
 
 /*

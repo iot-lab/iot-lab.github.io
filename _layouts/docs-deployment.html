@@ -16,7 +16,7 @@ layout: docs
     {% capture color-style %}{% if item.board contains "IoT-LAB"%}primary{% else %}secondary{% endif %}{% endcapture %}
     <a class="badge text-bg-{{ color-style }}" href="{{ '/docs/boards/' | relative_url }}{{ item.board | slugify }}">
         {{ item.board }}
-        <span class="badge text-bg-light">{{ item.number }}</span>
+        <span class="badge bg-body-tertiary text-body">{{ item.number }}</span>
     </a>
 {% endfor %}
 </p>

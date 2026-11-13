@@ -8,10 +8,13 @@ layout:
     </head>
     <body>
         <header>
-            <nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center">
+            <nav class="navbar navbar-expand bg-body border-bottom d-flex flex-column flex-md-row justify-content-center">
                     <div>
                         <a class="navbar-brand" href="{{ '/' | relative_url }}">
-                            <img src="{{ "/assets/images/logo-iotlab.png" | relative_url }}" alt="FIT IoT-LAB" style="height: 27px;">
+                            <picture>
+                                <source srcset="{{ "/assets/images/logo-iotlab-dark.png" | relative_url }}" media="(prefers-color-scheme: dark)">
+                                <img src="{{ "/assets/images/logo-iotlab.png" | relative_url }}" alt="FIT IoT-LAB" style="height: 27px;">
+                            </picture>
                         </a>
                     </div>
                     <div class="navbar-nav">
