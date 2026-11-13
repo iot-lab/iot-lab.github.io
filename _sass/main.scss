@@ -25,6 +25,12 @@ footer .logo {
     height: 70px;
 }
 
+/* the copy of the toolbar of the web portal (Testbed page): its icons 15%
+   smaller than its text, as in the portal */
+header [role="toolbar"] .btn i {
+    font-size: .85em;
+}
+
 .container-reduced {
     max-width: 760px;
 }
