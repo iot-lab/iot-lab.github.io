@@ -35,6 +35,28 @@ footer .logo {
   object-fit: cover;
 }
 
+/* text-justify of Bootstrap 4, dropped by Bootstrap 5 */
+.text-justify {
+    text-align: justify !important;
+}
+
+/* card-columns of Bootstrap 4, dropped by Bootstrap 5 */
+.card-columns .card {
+    margin-bottom: .75rem;
+}
+@media (min-width: 576px) {
+    .card-columns {
+        column-count: 3;
+        column-gap: 1.25rem;
+        orphans: 1;
+        widows: 1;
+    }
+    .card-columns .card {
+        display: inline-block;
+        width: 100%;
+    }
+}
+
 #os.card-columns {
     column-count: 2;
 }
@@ -117,7 +139,7 @@ footer .logo {
     color: #77757a;
 
     &:hover {
-      color: #007bff;
+      color: var(--bs-primary);
       text-decoration: none;
     }
   }
