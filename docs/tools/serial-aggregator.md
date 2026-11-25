@@ -1,7 +1,7 @@
 ---
 title: Serial aggregator
 group: tools
-description: The serial aggregator is a great tool to aggregate serial port (UART) of your experiment nodes. Indeed during an experiment with embedded nodes like M3 nodes you have a direct access to the serial port communication (Read/Write). It's forward by the IoT-LAB node on each SSH frontend server with a TCP socket on port 20000. When you launch a large-scale experiment it would be boring to open a terminal for each node and read the serial port. We provide you a tool which allow to aggregate multiple serial communication channels at once. Thanks to the asynchore python library which provide an asynchronous socket handler.
+description: The serial aggregator is a great tool to aggregate serial port (UART) of your experiment nodes. Indeed during an experiment with embedded nodes like M3 nodes you have a direct access to the serial port communication (Read/Write). It's forward by the IoT-LAB node on each SSH frontend server with a TCP socket on port 20000. When you launch a large-scale experiment it would be boring to open a terminal for each node and read the serial port. We provide you a tool which allow to aggregate multiple serial communication channels at once. It runs on the SSH frontend servers and, from aggregation-tools 2.3.0, on your computer.
 ---
 
 ## Play with serial aggregator
@@ -84,6 +84,14 @@ When you use the `Space+Enter` combination you write `Space+newline` on the seri
         <td>'msg\n' to nodes m3-1</td>
     </tr>
     <tr>
+        <td>'m3-1.grenoble;msg'</td>
+        <td>'msg\n' to node m3-1 of Grenoble, when serial_aggregator runs on your computer</td>
+    </tr>
+    <tr>
+        <td>'m3,1-2.saclay;msg'</td>
+        <td>'msg\n' to nodes m3-1 and m3-2 of Saclay, when serial_aggregator runs on your computer</td>
+    </tr>
+    <tr>
         <td>'csv;msg;with;semicolons'</td>
         <td>'csv;msg;with;semicolons\n'  to all nodes as 'csv;' is not a valid node identifier</td>
     </tr>
@@ -150,7 +158,41 @@ Then you can use serial_aggregator with a Linux node like a standard microcontro
 
 ### Run serial aggregator on your computer
 
-You can run the serial_aggregator directly from your computer using ssh tunnel. The input and output will be directly available on your computer.
+From aggregation-tools 2.3.0, `serial_aggregator` runs directly on your computer. It reaches the serial ports of the nodes of **every site** of the experiment through the SSH frontends: it opens an SSH connection to each frontend (`ssh -D`, a SOCKS proxy), connects to the nodes through it, and closes it when it stops.
+
+Prerequisites on your computer:
+
+* your credentials stored with `iotlab-auth -u <login>` (the login is read there);
+* your SSH key registered in your IoT-LAB profile, usable without typing its passphrase (an `ssh-agent`): `ssh <login>@grenoble.iot-lab.info` must work without a prompt;
+* the tools installed:
+
+``` bash
+my_computer$ pip install iotlabcli
+my_computer$ pip install git+https://github.com/iot-lab/aggregation-tools.git@2.3.0
+```
+
+Then, from your computer, the nodes are named `<node>.<site>`:
+
+``` bash
+my_computer$ serial_aggregator -i <exp_id>
+1795632001.112233;SOCKS proxy to grenoble on port 45227
+1795632001.554433;SOCKS proxy to saclay on port 53819
+1795632001.554500;Aggregator started
+m3-6.grenoble;version     # type 'm3-6.grenoble;version+Enter': only m3-6 of Grenoble
+1795632003.120100;m3-6.grenoble;> version
+1795632003.120200;m3-6.grenoble;2026.10
+m3-5;ps                   # 'm3-5;...' goes to the m3-5 node of every site
+version                   # no node prefix: every node
+```
+
+Options:
+
+* `-l saclay,m3,5` selects nodes, as on the frontend;
+* `--socks <site>=<host>:<port>` uses a SOCKS proxy you already opened for that site (for example `ssh -f -N -D 1080 <login>@grenoble.iot-lab.info`) instead of opening one.
+
+On an SSH frontend of the experiment, nothing changes: `serial_aggregator` gets the nodes of that site, named without the site.
+
+With an older version, run `serial_aggregator` on the frontend through SSH instead; the input and output are available on your computer:
 
 ``` bash
 my_computer$ ssh <login>@grenoble.iot-lab.info "serial_aggregator -i <exp_id>"
@@ -178,7 +220,7 @@ Every time you connect and disconnect, the serial_aggregator program will start 
 
 ### Use Serial aggregator as a Python library
 
-It's very easy to write a Python script that uses the serial aggregator tool as a library. Below you can find an example of Python script that runs Serial aggregator on all nodes (with tutorial firmware) of the current experiment and displays the output that is written to the serial ports with the temperature command. As the serial links are accessible on the frontend SSH you need to create and launch this script on your home directory.
+It's very easy to write a Python script that uses the serial aggregator tool as a library. Below you can find an example of Python script that runs Serial aggregator on all nodes (with tutorial firmware) of the current experiment and displays the output that is written to the serial ports with the temperature command. Run it on the SSH frontend, or, from aggregation-tools 2.3.0, on your computer (the `nodes_proxies` lines open the SSH connections to the frontends there, and do nothing on a frontend).
 
 ```bash
 $ ssh <login>@grenoble.iot-lab.info
@@ -221,17 +263,21 @@ def main():
     opts = parser.parse_args()
     opts.with_a8 = False # redirect a8-m3 serial port
     nodes = SerialAggregator.select_nodes(opts)
-    with SerialAggregator(nodes, line_handler=read_line) as aggregator:
-        while True:
-            try:
-                # send 't' on all serial links
-                # if you want to specify a list of nodes use
-                # aggregator.send_nodes([m3-<id1>, m3-<id2>], 't')
-                aggregator.broadcast("t")
-                time.sleep(2)
-            except KeyboardInterrupt:
-                print("Interrupted by user ...")
-                break
+    # aggregation-tools 2.3.0: SSH connections to the frontends, on your computer
+    with iotlabaggregator.common.nodes_proxies(nodes, opts.username, opts.socks) as proxies:
+        aggregator = SerialAggregator(nodes, line_handler=read_line)
+        aggregator.proxies = proxies
+        with aggregator:
+            while True:
+                try:
+                    # send 't' on all serial links
+                    # if you want to specify a list of nodes use
+                    # aggregator.send_nodes([m3-<id1>, m3-<id2>], 't')
+                    aggregator.broadcast("t")
+                    time.sleep(2)
+                except KeyboardInterrupt:
+                    print("Interrupted by user ...")
+                    break
 
 
 if __name__ == "__main__":

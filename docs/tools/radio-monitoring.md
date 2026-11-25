@@ -211,6 +211,12 @@ $ ssh <login>@grenoble.iot-lab.info
 <login>@grenoble:~$ sniffer_aggregator -r -d -o - | tshark -V -i -
 ```
 
+From aggregation-tools 2.3.0, `sniffer_aggregator` also runs on your computer, and reaches the nodes through the SSH frontends as the [serial aggregator]({{ site.baseurl }}{% link docs/tools/serial-aggregator.md %}) does (same prerequisites), for example straight into your Wireshark:
+
+``` bash
+my_computer$ sniffer_aggregator -i <exp_id> -o - | wireshark -k -i -
+```
+
 ``` bash
 $ ssh <login>@grenoble.iot-lab.info
 <login>@grenoble:~$ serial_aggregator
