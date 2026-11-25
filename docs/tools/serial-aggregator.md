@@ -192,6 +192,8 @@ Options:
 
 On an SSH frontend of the experiment, nothing changes: `serial_aggregator` gets the nodes of that site, named without the site.
 
+**Note:** on a computer shared with other users, they can use these SSH connections to reach your nodes.
+
 With an older version, run `serial_aggregator` on the frontend through SSH instead; the input and output are available on your computer:
 
 ``` bash
