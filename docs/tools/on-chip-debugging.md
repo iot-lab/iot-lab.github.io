@@ -22,7 +22,7 @@ The tutorial firmware source code is located in `appli/iotlab_examples/tutorial/
 <login>@grenoble:~/iot-lab$ vi platform/platform.c
 ...
         // Enter SLEEP mode
-        // asm volatile(“wfi”);
+        // asm volatile("wfi");
 ...
 # :wq shortcut to exit
 ```
@@ -64,11 +64,11 @@ Firstly, choose one node and activate the debugging mode. This feature is only p
 }
 ```
 
-Start a GDB console with your binary firmare file and the remote target (`m3-<id1>`) which listens for GDB connections on port 3333
+Start a GDB console with your binary firmware file and the remote target (`m3-<id1>`) which listens for GDB connections on port 3333. On the SSH frontend, use `gdb-multiarch`: it debugs the ARM Cortex-M nodes of the testbed.
 
 ``` bash
-<login>@grenoble:~$ arm-none-eabi-gdb -ex "target remote m3-<id1>:3333" tutorial_m3.elf
-GNU gdb (GNU Tools for ARM Embedded Processors) 7.8.0.20150304-cvs
+<login>@grenoble:~$ gdb-multiarch -ex "target remote m3-<id1>:3333" tutorial_m3.elf
+GNU gdb (Debian 16.3-1) 16.3
 ...
 Reading symbols from tutorial_m3.elf...done.
 Remote debugging using m3-<id1>:3333
@@ -76,7 +76,9 @@ Remote debugging using m3-<id1>:3333
 (gdb)
 ```
 
-You can send some commands and test the connection. Visualize the registers list, show the flash memory module address at `0x08000000` and check the FLASH_WRPR register at `0x40022020` address to confirm that your device’s write-protection has been disabled (`0xffffffff` means all pages have their write protection disabled).
+> **Note:** use `gdb-multiarch` rather than `arm-none-eabi-gdb`. The `arm-none-eabi-gdb` of the ARM toolchain installed on the SSH frontends needs libraries (`libncurses.so.5`) that recent Debian releases no longer provide: on these frontends it fails to start.
+
+You can send some commands and test the connection. Visualize the registers list, show the flash memory module address at `0x08000000` and check the FLASH_WRPR register at `0x40022020` address to confirm that your device's write-protection has been disabled (`0xffffffff` means all pages have their write protection disabled).
 
 ``` bash
 (gdb) monitor reg
@@ -214,3 +216,17 @@ Verify that you receive the radio packet on the serial aggregator shell
 1578473269.077925;m3-<id1>;radio > Got packet from <UID_M3_ID2> (m3-<id2>). Len: 16 Rssi: -55: 'Hello World!: 5'
 1578473269.079093;m3-<id1>;
 ```
+
+## Debug from your computer
+
+The GDB server of the node is reachable from the SSH frontend only. An SSH tunnel through the frontend brings it to your computer, where you can run your own GDB (or your IDE) with your local firmware file and sources:
+
+``` bash
+$ iotlab-node --debug-start -l grenoble,m3,<id1>
+$ ssh -f -N -L 3333:m3-<id1>:3333 <login>@grenoble.iot-lab.info
+$ gdb-multiarch -ex "target remote localhost:3333" tutorial_m3.elf
+...
+(gdb) monitor reset halt
+```
+
+`arm-none-eabi-gdb` works too on your computer, if your toolchain provides it. When you're done, stop the debugger with `iotlab-node --debug-stop -l grenoble,m3,<id1>` and close the tunnel (stop the background `ssh` process).
