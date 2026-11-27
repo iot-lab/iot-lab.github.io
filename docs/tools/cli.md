@@ -222,7 +222,7 @@ $ iotlab-profile addm3 -n profile_consumption -p dc -current -voltage -cpower -p
 $ iotlab-profile addm3 -n profile_rssi -rssi -channels 11 12 -num 10 -rperiod 100 # monitoring radio RSSI
 $ iotlab-profile addm3 -n profile_sniffer -sniffer -channels 11 # monitoring radio sniffer
 $ iotlab-profile addm3 -n profile_live -current -period 8244 -avg 4 -outputs jsonl streaming -stream-period 100 # JSON lines files and streaming
-$ iotlab-profile addm3 -n profile_events -current -period 8244 -avg 4 -gpios gpio2 # GPIO events
+$ iotlab-profile addm3 -n profile_events -current -period 8244 -avg 4 -gpios gpio1 # GPIO events
 ```
 
 See [monitoring outputs]({{ site.baseurl }}{% link docs/tools/monitoring-outputs.md %}) and [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}). `-streams` selects the streamed measures.

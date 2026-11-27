@@ -17,7 +17,7 @@ You have two ways to create a monitoring `Profile`, the IoT-LAB Webportal or CLI
 
 These settings will give you a sampling period of `P = 8.244 ms * 4 * 2 = 65.95 ms`. View this section for [additional informations](#additional-informations).
 
-On the M3 and A8-M3 nodes, don't combine the consumption monitoring with events on `gpio1`: it stops the consumption measures. Use `gpio2`, see [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}).
+On the M3 and A8-M3 nodes, don't combine the consumption monitoring with events on `gpio0`: it stops the consumption measures. Use `gpio1`, see [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}).
 {: .text-warning }
 
 In the Webportal go to the [Resources Monitoring](https://www.iot-lab.info/testbed/resources/monitoring) page and click `New profile` button.

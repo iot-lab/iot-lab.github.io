@@ -15,7 +15,7 @@ as one JSON object per line, readable with any language. **The OML format is dep
 stays the default for the existing profiles, and we will announce the date of its end.
 
 **GPIO events.** Your firmware toggles a GPIO line of an M3 or A8-M3 node, and the testbed
-records it with its time. Use `gpio2` together with the consumption: `gpio1` stops the
+records it with its time. Use `gpio1` together with the consumption: `gpio0` stops the
 consumption measures. See [GPIO events]({{ site.baseurl }}{% link docs/tools/gpio-events.md %}).
 
 **Debian images, your own images.** The open Linux nodes boot Debian 13 (trixie) instead of

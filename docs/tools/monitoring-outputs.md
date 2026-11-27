@@ -54,7 +54,7 @@ seconds and microseconds, and only the measures of the profile:
 {"timestamp_s":1793839256,"timestamp_us":296898,"current":0.0164543502}
 {"timestamp_s":1793839256,"timestamp_us":362290,"channel":11,"rssi":-62}
 {"timestamp_s":1793839256,"timestamp_us":427681,"channel":11,"rssi":-62,"lqi":108,"crc_ok":true,"length":24}
-{"timestamp_s":1793839256,"timestamp_us":493073,"value":1,"name":"gpio2"}
+{"timestamp_s":1793839256,"timestamp_us":493073,"value":1,"name":"gpio1"}
 ```
 
 | Stream | Fields |
@@ -112,7 +112,7 @@ telling where it comes from:
 | `archi` | type of the node, `m3` |
 | `exp_id` | experiment id |
 | `user` | your login |
-| `name` | GPIO line of an event, `gpio2` |
+| `name` | GPIO line of an event, `gpio1` |
 
 ### See the measures in your browser
 
@@ -135,7 +135,7 @@ pasted in vmui. Replace `1234` by your experiment id:
 | one node of an experiment | `consumption_current{exp_id="1234", node="m3-1"}` |
 | several nodes | `consumption_power{exp_id="1234", node=~"m3-1\|m3-2"}` |
 | the RSSI of a channel | `radio_rssi{exp_id="1234"}` |
-| the events of a line | `event_value{exp_id="1234", name="gpio2"}` |
+| the events of a line | `event_value{exp_id="1234", name="gpio1"}` |
 | the mean power over a minute | `avg_over_time(consumption_power{exp_id="1234"}[1m])` |
 | the mean power of all the nodes | `avg(consumption_power{exp_id="1234"})` |
 | the events per minute | `count_over_time(event_value{exp_id="1234"}[1m])` |
