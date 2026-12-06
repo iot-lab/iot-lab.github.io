@@ -82,6 +82,34 @@ It gives a list of sites with available nodes sort by archi properties
 iotlab-status --sites
 ```
 
+##### Get the Yocto images of a site
+
+The Yocto versions the open Linux nodes of a site can boot
+(`image=yocto:<distro>`, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})),
+per node architecture, and the default one (CLI tools 3.5.0 or later):
+
+``` bash
+$ iotlab-status --images --site grenoble
+{
+    "a8": {
+        "default": "walnascar",
+        "distros": [
+            "dunfell",
+            "walnascar"
+        ]
+    },
+    "rpi3": {
+        "default": "dunfell",
+        "distros": [
+            "dunfell",
+            "walnascar"
+        ]
+    }
+}
+```
+
+`--images` needs `--site` and takes no other filter.
+
 ##### Get running experiments list
 
 ``` bash
@@ -121,9 +149,17 @@ An example of experiment submission with 2 M3 nodes on Grenoble site with only o
 ``` bash
 $ iotlab-experiment submit -n profile_example -d 20 -l 2,archi=m3:at86rf231+site=grenoble,,profile1
 ```
-The open Linux nodes can boot your own Linux image, an image of Docker Hub built on top of the IoT-LAB one (see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})), with an `image=` association (CLI tools 3.4.0 or later):<br>
+The open Linux nodes boot the image of the `image=` association (CLI tools 3.5.0 or later, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})):
+
+* nothing, or `image=default`: the default image of the node type on the site;
+* `image=yocto:<distro>`: a Yocto image of the site (A8-M3 and Raspberry Pi 3 nodes), `iotlab-status --images --site <site>` lists them;
+* `image=oci`: the IoT-LAB OCI image of the node type;
+* `image=oci:<reference>`: your own image, an image of Docker Hub built on top of the IoT-LAB one.
+
+A bare reference (`image=docker.io/<you>/my-image:1`, CLI tools 3.4.0) is read as `image=oci:<reference>` and is deprecated. At most 4 different images per site in an experiment.<br>
 ``` bash
-$ iotlab-experiment submit -n image_example -d 20 -l grenoble,a8,1-2,image=docker.io/<you>/my-image:1
+$ iotlab-experiment submit -n yocto_example -d 20 -l grenoble,a8,1-2,image=yocto:walnascar
+$ iotlab-experiment submit -n image_example -d 20 -l grenoble,a8,1-2,image=oci:docker.io/<you>/my-image:1
 ```
 
 ##### Wait for an experiment
