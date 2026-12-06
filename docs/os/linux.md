@@ -108,8 +108,8 @@ On the A8-M3 nodes, the image provides the tools of the M3 co-microcontroller:
 ## Image of an experiment
 
 The A8-M3 and Raspberry Pi 3 nodes boot, for each experiment, the image you
-choose with the `image=` association of the nodes (CLI tools 3.5.0 or
-later, or the image of the node group in the web portal):
+choose with the `image=` association of the nodes (the next CLI tools
+release, or the image of the node group in the web portal):
 
 <table class="table table-striped">
     <thead>
@@ -243,8 +243,8 @@ goes through a first one.
 
 ### Boot it in an experiment
 
-Add `image=oci:<image>` to the nodes in the experiment submission (CLI
-tools 3.5.0 or later; 3.4.0 takes `image=<image>`, now deprecated), Docker
+Add `image=oci:<image>` to the nodes in the experiment submission (the
+next CLI tools release; 3.4.0 takes `image=<image>`, now deprecated), Docker
 Hub by default:
 
 ```bash

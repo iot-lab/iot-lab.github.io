@@ -86,7 +86,7 @@ iotlab-status --sites
 
 The Yocto versions the open Linux nodes of a site can boot
 (`image=yocto:<distro>`, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})),
-per node architecture, and the default one (CLI tools 3.5.0 or later):
+per node architecture, and the default one (the next CLI tools release):
 
 ``` bash
 $ iotlab-status --images --site grenoble
@@ -149,7 +149,7 @@ An example of experiment submission with 2 M3 nodes on Grenoble site with only o
 ``` bash
 $ iotlab-experiment submit -n profile_example -d 20 -l 2,archi=m3:at86rf231+site=grenoble,,profile1
 ```
-The open Linux nodes boot the image of the `image=` association (CLI tools 3.5.0 or later, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})):
+The open Linux nodes boot the image of the `image=` association (the next CLI tools release, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})):
 
 * nothing, or `image=default`: the default image of the node type on the site;
 * `image=yocto:<distro>`: a Yocto image of the site (A8-M3 and Raspberry Pi 3 nodes), `iotlab-status --images --site <site>` lists them;

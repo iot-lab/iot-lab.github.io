@@ -3,12 +3,14 @@ title: Yocto
 group: os
 ---
 
-The Yocto images are deprecated. The open Linux nodes boot Debian 13 (trixie)
-images built with Docker, or Ubuntu on the NVIDIA Jetson nodes, on which you
-can also boot your own image: see
-[Linux]({{ site.baseurl }}{% link docs/os/linux.md %}). This page only remains
-for the nodes of the sites not migrated yet.
-{:.alert .alert-warning}
+The Yocto images stay in IoT-LAB beside the OCI images: the gateways of the
+nodes boot one (chosen by the IoT-LAB team), and the IoT-LAB A8-M3 and
+Raspberry Pi 3 open Linux nodes boot the Yocto image of the site by default.
+For each experiment you choose a Yocto version of the site
+(`image=yocto:<distro>`) or an OCI image (`image=oci`,
+`image=oci:<reference>`): see
+[Image of an experiment]({{ site.baseurl }}{% link docs/os/linux.md %}#image-of-an-experiment).
+{:.alert .alert-info}
 
 ## Description
 
@@ -19,12 +21,19 @@ The Yocto Project is an open-source project which allows the creation of embedde
 
 #### Boot and filesystem
 
-The setup for Linux nodes is to used both TFTP and NFS server and U-Boot bootloader write on the NAND flash memory (eg. A8 hardware) or SD card (eg. RPI3 hardware). The bootloader will fetch the Linux kernel from the TFTP server and the kernel will mount the root filesystem from the NFS server. For each experiment submission a reference filesystem is extracted and used by all Linux nodes of an experiment. It's a volatile filesystem that will be deleted between two experiments. It's important to understand that the same filesystem is shared between all the nodes of an experiment and if for example you install a package on one of the nodes of the experiment it will be available on all the others.
+The Linux nodes boot over the network: the U-Boot bootloader of the NAND
+flash memory (A8 hardware) or of the SD card (Raspberry Pi 3 hardware) fetches
+the Linux kernel from the TFTP server, and the kernel mounts its root
+filesystem from the NFS server. The kernel and the root filesystem come from
+the same Yocto build. Each node of an experiment gets its own writable root
+filesystem on top of the image, removed at the end of the experiment: a
+package installed on one node is not on the others (`/root/shared` is shared
+by the nodes, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %}#root-filesystem-of-the-nodes)).
 
 
 #### Software support
 
-We provide a Yocto Github repository [here](https://github.com/iot-lab/iot-lab-yocto) from which we generate custom Linux images, kernel and bootloader. We have created a **meta-iotlab** layer which contains all customizations for IoT-LAB testbed like SSH keys management or IPv6 configuration. Actually we have two boards support:
+We provide a Yocto Github repository [here](https://github.com/iot-lab/iot-lab-yocto) from which we generate custom Linux images, kernel and bootloader. We have created a **meta-iotlab** layer which contains all customizations for IoT-LAB testbed like SSH keys management or IPv6 configuration. The open Linux images of two boards:
 
 
 <table class="table table-striped">
@@ -32,28 +41,24 @@ We provide a Yocto Github repository [here](https://github.com/iot-lab/iot-lab-y
         <tr>
             <th scope="col">Hardware</th>
             <th scope="col">Yocto version</th>
-            <th scope="col">Comments</th>
+            <th scope="col">Linux</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <th>IoT-LAB A8-M3</th>
-            <td>Krogoth</td>
-            <td>Variscite VAR-SOM-AM35 (AM3505) port<br>
-                <a href="https://github.com/iot-lab/iot-lab-uboot/tree/2015.01">U-boot 2015.01</a><br>
-                <a href="https://github.com/iot-lab/iot-lab-linux/tree/3.19.0">Linux 3.19.0</a>
-            </td>
+            <td>walnascar (<code>yocto:walnascar</code>), dunfell (<code>yocto:dunfell</code>)</td>
+            <td>6.12 (walnascar), 5.4 (dunfell)</td>
         </tr>
         <tr>
-            <th>Raspberry PI3b(+)</th>
-            <td>Thud (eg. branch thud_port)</td>
-            <td> <a href="http://git.yoctoproject.org/cgit/cgit.cgi/meta-raspberrypi">Meta-raspberrypi overlay</a><br>
-                Linux 4.4.13<br>
-                <a href="https://github.com/iot-lab/iot-lab-uboot-rpi3">U-boot</a> is built separately
-            </td>
+            <th>Raspberry Pi 3</th>
+            <td>walnascar (<code>yocto:walnascar</code>), dunfell (<code>yocto:dunfell</code>)</td>
+            <td>6.6 (walnascar), 5.4 (dunfell)</td>
         </tr>
     </tbody>
 </table>
+
+The versions a site offers and its default: `iotlab-status --images --site <site>`.
 
 We provide a default list of packages (eg. Opkg package manager):
 
