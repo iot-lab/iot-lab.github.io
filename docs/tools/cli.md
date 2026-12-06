@@ -271,14 +271,14 @@ The fields of a recipe (`duration` and `nodes` are required):
 | `firmwares` | `file` flashed on `nodes` |
 | `profiles` | monitoring profile `name` of your account set on `nodes` |
 | `images` | Linux `image` booted by open Linux `nodes` (`image=` of `submit`, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})) |
-| `scripts` | script `file`, optional `config` file, run on the SSH frontend of `sites` (`-s` of `submit`) |
-| `associations` | any other association of the testbed: `kind`, `value` and `nodes` or `sites`, e.g. `{kind: mobility, value: circuit, nodes: [1]}` |
+| `scripts` | script `file`, optional `config` file, run on the SSH frontend of `sites` (`-s` of `submit`); `sites` must not be empty in a recipe (the testbed reads an empty list as all the sites of the experiment) |
+| `associations` | other associations: `kind`, `value` and `nodes` or `sites`, e.g. `{kind: mobility, value: circuit, nodes: [1]}`; the testbed keeps them as sent, only `image` (the `images` field) acts today |
 
 The `nodes` of an association are entry numbers (`[1, 2]`), or in a physical experiment `site,archi,ids` (`"grenoble,m3,1-2"`) or node hostnames. A node gets one firmware, one profile and one image at most, a site one script. Files are relative to the recipe file, and can be in sub directories.
 
-`submit` with `--print-yaml` prints the recipe of an experiment instead of submitting it:
+`submit` with `--print-yaml` prints the recipe of an experiment instead of submitting it (it overrides `--format` and `--jmespath`). The files are written as given to `submit`, relative to the current directory, and `load` reads them relative to the recipe file: save the recipe in the current directory, or fix the paths when you move it:
 ``` bash
-$ iotlab-experiment submit -n test -d 20 -l grenoble,m3,1-5,tutorial.elf,consumption --print-yaml > test.yml
+$ iotlab-experiment submit -n test -d 20 -l grenoble,m3,1-5,build/tutorial.elf,consumption --print-yaml > test.yml
 $ cat test.yml
 name: test
 duration: 20
@@ -287,17 +287,19 @@ nodes:
   archi: m3
   ids: 1-5
 firmwares:
-- file: tutorial.elf
+- file: build/tutorial.elf
   nodes: [1]
 profiles:
 - name: consumption
   nodes: [1]
+$ iotlab-experiment load -f test.yml # build/tutorial.elf
 ```
 
 `load` submits the experiment of a recipe; `-l` gives the path of a file that is elsewhere, it replaces the file with the same name (one `-l` per file):
 ``` bash
 $ iotlab-experiment load -f recipes/rpl.yml # recipes/build/rpl-node.elf...
 $ iotlab-experiment load -f recipes/rpl.yml -l /tmp/rpl-node.elf
+$ iotlab-experiment load -f recipes/rpl.yml -l /tmp/rpl-node.elf,/tmp/rpl-root.elf # also accepted
 ```
 
 `check` checks a recipe and its files without submitting it (no request to the testbed). Each error gives the field and the problem, and `check` exits with status 2, so it can run in a CI job. `load` runs the same checks before submitting:
