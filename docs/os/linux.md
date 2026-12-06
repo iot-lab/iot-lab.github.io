@@ -137,10 +137,14 @@ Yocto versions the site offers (`distros`) and the default one (`default`,
 none when the default is not a Yocto image). The kernel and the root
 filesystem come from the same image, so that the kernel modules match.
 
-- A value the site doesn't offer is refused at the submission.
+- A value the site doesn't offer is refused at the submission. A distro
+  removed before the start of a scheduled experiment boots the default
+  image, see `user-image.log`.
 - One experiment boots at most 4 different images per site.
 - A bare image reference (`image=docker.io/<you>/my-image:1`) is read as
-  `oci:<reference>`; it is deprecated, write `oci:` before it.
+  `oci:<reference>`; it is deprecated, write `oci:` before it. Write
+  `oci:<reference>` if your Docker Hub repository is named `oci` or
+  `yocto`.
 - At the end of the experiment the nodes go back to their default image.
 - The Raspberry Pi 4 and 5 and the Jetson nodes boot their OCI image, or
   your own image with `oci:<reference>`.

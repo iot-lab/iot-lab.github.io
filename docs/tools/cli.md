@@ -156,7 +156,7 @@ The open Linux nodes boot the image of the `image=` association (the next CLI to
 * `image=oci`: the IoT-LAB OCI image of the node type;
 * `image=oci:<reference>`: your own image, an image of Docker Hub built on top of the IoT-LAB one.
 
-A bare reference (`image=docker.io/<you>/my-image:1`, CLI tools 3.4.0) is read as `image=oci:<reference>` and is deprecated. At most 4 different images per site in an experiment.<br>
+A bare reference (`image=docker.io/<you>/my-image:1`, CLI tools 3.4.0) is read as `image=oci:<reference>` and is deprecated: write `oci:<reference>` if your Docker Hub repository is named `oci` or `yocto`. At most 4 different images per site in an experiment. A distro removed before the start of a scheduled experiment boots the default image, see `user-image.log`.<br>
 ``` bash
 $ iotlab-experiment submit -n yocto_example -d 20 -l grenoble,a8,1-2,image=yocto:walnascar
 $ iotlab-experiment submit -n image_example -d 20 -l grenoble,a8,1-2,image=oci:docker.io/<you>/my-image:1
