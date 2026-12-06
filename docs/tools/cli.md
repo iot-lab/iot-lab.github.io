@@ -210,34 +210,129 @@ $ iotlab-experiment stop -i <exp_id> # if you have several experiments running o
 
 ##### Save and replay an experiment
 
-An experiment can be described in one file, kept with your code in your repository, and submitted again with the same nodes, firmwares, profiles and scripts.
+An experiment can be described in one file, a recipe, kept with your code in your repository and submitted again with the same nodes, firmwares, profiles and scripts.
 
-`submit` with `-p` (`--print`) prints the description it would send to the testbed, without submitting the experiment. Save it in a file:
-``` bash
-$ iotlab-experiment submit -n test -d 20 -l grenoble,m3,1-5,tutorial.elf,consumption -p > test.json
+**Recipes (CLI tools 3.5.0 or later, next version)**
+
+A recipe is a YAML (or JSON) file. PyYAML is installed with the CLI tools. A full example, an experiment on 10 M3 nodes chosen by the testbed in Grenoble plus 2 mobile ones in Lille, and two A8 nodes of Saclay that boot your own Linux image:
+``` yaml
+# recipes/rpl.yml
+name: rpl-convergence
+duration: 30                 # minutes
+start: 1893456000            # optional: epoch Linux date, as soon as possible without it
+nodes:
+  - alias: 10                # 10 nodes chosen by the testbed: entry 1
+    archi: m3:at86rf231
+    site: grenoble
+  - alias: 2                 # entry 2
+    archi: m3:at86rf231
+    site: lille
+    mobile: true
+firmwares:
+  - file: build/rpl-node.elf # relative to the recipe file
+    nodes: [1]
+  - file: build/rpl-root.elf
+    nodes: [2]
+profiles:
+  - name: consumption        # a profile of your account, see iotlab-profile
+    nodes: [1, 2]
+scripts:
+  - file: scripts/collect.sh # run on the SSH frontend of the site
+    config: scripts/collect.conf
+    sites: [grenoble]
+```
+A physical experiment names its nodes with `site`, `archi` and `ids` instead, as `-l grenoble,m3,1-5` of `submit`:
+``` yaml
+name: physical-example
+duration: 20
+nodes:
+  - site: grenoble           # entry 1: m3-1 to m3-5
+    archi: m3
+    ids: 1-5
+  - site: saclay             # entry 2: a8-1 and a8-3
+    archi: a8
+    ids: 1+3
+firmwares:
+  - file: tutorial.elf
+    nodes: [1]
+images:
+  - image: docker.io/<you>/my-image:1
+    nodes: [2]
 ```
 
-`load` submits the experiment of this file. The firmwares and the scripts are named in the file by their name only (`tutorial.elf`): `load` reads them in the current directory. `-l` gives the path of a file that is elsewhere, it replaces the file with the same name (one `-l` per file):
+The fields of a recipe (`duration` and `nodes` are required):
+
+| Field | Content |
+|---|---|
+| `name` | experiment name: letters, digits, `_` and `-` |
+| `duration` | duration in minutes |
+| `start` | start date, epoch Linux date; as soon as possible without it |
+| `nodes` | entries of nodes, numbered from 1: `site`, `archi` (`m3`, `a8`...) and `ids` (`3`, `1-5+8`) for a physical experiment; `alias` (a number of nodes), `archi` (`m3:at86rf231`), `site` and optional `mobile` for nodes chosen by the testbed. One kind or the other in a recipe |
+| `firmwares` | `file` flashed on `nodes` |
+| `profiles` | monitoring profile `name` of your account set on `nodes` |
+| `images` | Linux `image` booted by open Linux `nodes` (`image=` of `submit`, see [Linux]({{ site.baseurl }}{% link docs/os/linux.md %})) |
+| `scripts` | script `file`, optional `config` file, run on the SSH frontend of `sites` (`-s` of `submit`) |
+| `associations` | any other association of the testbed: `kind`, `value` and `nodes` or `sites`, e.g. `{kind: mobility, value: circuit, nodes: [1]}` |
+
+The `nodes` of an association are entry numbers (`[1, 2]`), or in a physical experiment `site,archi,ids` (`"grenoble,m3,1-2"`) or node hostnames. A node gets one firmware, one profile and one image at most, a site one script. Files are relative to the recipe file, and can be in sub directories.
+
+`submit` with `--print-yaml` prints the recipe of an experiment instead of submitting it:
 ``` bash
+$ iotlab-experiment submit -n test -d 20 -l grenoble,m3,1-5,tutorial.elf,consumption --print-yaml > test.yml
+$ cat test.yml
+name: test
+duration: 20
+nodes:
+- site: grenoble
+  archi: m3
+  ids: 1-5
+firmwares:
+- file: tutorial.elf
+  nodes: [1]
+profiles:
+- name: consumption
+  nodes: [1]
+```
+
+`load` submits the experiment of a recipe; `-l` gives the path of a file that is elsewhere, it replaces the file with the same name (one `-l` per file):
+``` bash
+$ iotlab-experiment load -f recipes/rpl.yml # recipes/build/rpl-node.elf...
+$ iotlab-experiment load -f recipes/rpl.yml -l /tmp/rpl-node.elf
+```
+
+`check` checks a recipe and its files without submitting it (no request to the testbed). Each error gives the field and the problem, and `check` exits with status 2, so it can run in a CI job. `load` runs the same checks before submitting:
+``` bash
+$ iotlab-experiment check -f recipes/rpl.yml
+{
+    "file": "recipes/rpl.yml",
+    "files": {
+        "build/rpl-node.elf": "recipes/build/rpl-node.elf",
+        ...
+    },
+    "valid": true
+}
+$ iotlab-experiment check -f recipes/bad.yml
+usage: iotlab-experiment [-h] [-u USERNAME] [-p PASSWORD] [-v]
+...
+iotlab-experiment: error: recipes/bad.yml: invalid experiment description:
+  name: 'rpl convergence' is invalid, letters, digits, '_' and '-' only
+  nodes[0].archi: 'm3' is invalid, archi:radio, e.g. m3:at86rf231
+$ iotlab-experiment check -f recipes/bad2.yml
+...
+iotlab-experiment: error: recipes/bad2.yml: invalid experiment description:
+  firmwares[0].nodes[1]: no entry 3 in nodes (1 to 2)
+```
+
+Recipes follow a JSON schema, [experiment-recipe.schema.json](https://github.com/iot-lab/cli-tools/blob/master/iotlabcli/schemas/experiment-recipe.schema.json), installed with the CLI tools. Editors that know JSON schema (VS Code, JetBrains) check a recipe once the schema is mapped to your recipe files in their settings (`yaml.schemas` or `json.schemas` in VS Code); a recipe accepts only the fields above, not a `$schema` field.
+
+**The API description (advanced)**
+
+The description of an experiment that the CLI tools send to the testbed can also be saved and loaded; it is the only form before CLI tools 3.5.0. `submit` with `-p` (`--print`, `--print-json` from 3.5.0) prints it:
+``` bash
+$ iotlab-experiment submit -n test -d 20 -l grenoble,m3,1-5,tutorial.elf,consumption -p > test.json
 $ iotlab-experiment load -f test.json
 $ iotlab-experiment load -f test.json -l ../build/tutorial.elf
 ```
-
-The archive of a past experiment holds its description and its firmwares, ready for `load`:
-``` bash
-$ iotlab-experiment get -i <exp_id> -a
-$ tar -xzvf <exp_id>.tar.gz
-$ cd <exp_id>
-$ iotlab-experiment load -f <exp_id>.json
-```
-
-`reload` submits a past experiment again, from the testbed, with the same duration or a new one (`-d`, minutes) and as soon as possible or at a given date (`-r`, epoch Linux date):
-``` bash
-$ iotlab-experiment reload -i <exp_id>
-$ iotlab-experiment reload -i <exp_id> -d 30
-```
-
-The file `test.json` printed above:
 ``` json
 {
     "associations": null,
@@ -292,75 +387,30 @@ Its fields (`duration`, `type` and `nodes` are required, the others may be absen
 | `type` | `physical` or `alias` |
 | `nodes` | `physical`: node hostnames, e.g. `m3-1.grenoble.iot-lab.info`; `alias`: selections `{"alias": "1", "nbnodes": 10, "properties": {"archi": "m3:at86rf231", "site": "grenoble", "mobile": false}}` |
 | `firmwareassociations` | `[{"firmwarename": "tutorial.elf", "nodes": [...]}]`: the firmware flashed on the nodes; `nodes` are hostnames, or alias numbers (`"1"`) in an alias experiment |
-| `profileassociations` | `[{"profilename": "consumption", "nodes": [...]}]`: a monitoring profile of your account (see [iotlab-profile](#profile-command)) set on the nodes |
+| `profileassociations` | `[{"profilename": "consumption", "nodes": [...]}]`: a monitoring profile of your account set on the nodes |
 | `associations` | other node associations by kind, e.g. `{"image": [{"imagename": "docker.io/<you>/my-image:1", "nodes": [...]}]}` for `image=` |
-| `siteassociations` | `{"script": [{"scriptname": "script.sh", "sites": ["grenoble"]}], "scriptconfig": [{"scriptconfigname": "config", "sites": ["grenoble"]}]}`: scripts run on the SSH frontend of the sites (`-s` of `submit`) |
+| `siteassociations` | `{"script": [{"scriptname": "script.sh", "sites": ["grenoble"]}], "scriptconfig": [{"scriptconfigname": "config", "sites": ["grenoble"]}]}`: scripts run on the SSH frontend of the sites |
 | `profiles` | profiles given inline by the testbed in the archive of an experiment |
 | `mobilities` | not used |
 
-A node appears in one firmware association at most, one profile association at most, and only nodes of `nodes` can be associated.
+A node appears in one firmware association at most, one profile association at most, and only nodes of `nodes` can be associated. Its schema is [experiment.schema.json](https://github.com/iot-lab/cli-tools/blob/master/iotlabcli/schemas/experiment.schema.json). `load` and `check` tell the two forms apart by the `type` field of the API description.
 
-**Recipes: check, YAML and relative paths (CLI tools 3.5.0 or later, next version)**
+Up to CLI tools 3.4.0, `load` reads the firmwares and the scripts in the current directory. From 3.5.0, they are relative to the description file, as in a recipe (nothing changes when the file is in the current directory), and the description is checked before it is submitted.
 
-The description of an experiment, a recipe, follows a JSON schema, [experiment.schema.json](https://github.com/iot-lab/cli-tools/blob/master/iotlabcli/schemas/experiment.schema.json), installed with the CLI tools. Editors that know JSON schema (VS Code, JetBrains) check a recipe against it once the schema is mapped to your recipe files in their settings (`json.schemas` in VS Code); a recipe accepts only the fields below, not a `"$schema"` field.
-
-`check` checks a recipe and its files without submitting it (no request to the testbed). Each error gives the field and the problem:
+The archive of a past experiment holds its API description and its firmwares, ready for `load`:
 ``` bash
-$ iotlab-experiment check -f test.json
-{
-    "file": "test.json",
-    "files": {
-        "tutorial.elf": "tutorial.elf"
-    },
-    "valid": true
-}
-$ iotlab-experiment check -f bad.json
-usage: iotlab-experiment [-h] [-u USERNAME] [-p PASSWORD] [-v]
-...
-iotlab-experiment: error: bad.json: invalid experiment description:
-  name: 'my test' is invalid, letters, digits, '_' and '-' only
-  duration: expected integer, got string '20'
-```
-Once the fields are right, `check` checks the associations and the files:
-``` bash
-$ iotlab-experiment check -f bad.json
-...
-iotlab-experiment: error: bad.json: invalid experiment description:
-  firmwareassociations[0].nodes[1]: 'm3-9.grenoble.iot-lab.info' is not a node of the experiment
-$ iotlab-experiment check -f bad.json
-...
-iotlab-experiment: error: bad.json: invalid experiment description:
-  firmwareassociations[0].firmwarename: file not found: tutorial.elf
-```
-`check` exits with status 2 on an error, so it can run in a CI job. `load` runs the same checks before submitting.
-
-The firmwares and the scripts of a recipe are relative to the recipe file, not to the current directory, and they may be paths (`build/tutorial.elf`, submitted as `tutorial.elf`). When the recipe is in the current directory nothing changes. `-l` still gives the path of a file:
-``` bash
-$ iotlab-experiment load -f recipes/test.json # recipes/tutorial.elf
-$ iotlab-experiment load -f recipes/test.json -l build/tutorial.elf
-$ iotlab-experiment load -f 192/192.json # an experiment archive, not extracted in the current directory
+$ iotlab-experiment get -i <exp_id> -a
+$ tar -xzvf <exp_id>.tar.gz
+$ cd <exp_id>
+$ iotlab-experiment load -f <exp_id>.json
 ```
 
-`--print-json` is another name of `-p`. A recipe can also be written in YAML, with the same fields and comments, when PyYAML is installed (`pip install --user PyYAML`): `load` and `check` read the `.yaml` and `.yml` files, and `submit --print-yaml` prints the YAML of an experiment:
-``` yaml
-# recipes/rpl.yml
-name: rpl-convergence
-duration: 30
-type: alias
-nodes:
-  - alias: 1
-    nbnodes: 10
-    properties: {archi: "m3:at86rf231", site: grenoble}
-firmwareassociations:
-  - firmwarename: build/rpl-node.elf
-    nodes: [1]
-profileassociations:
-  - profilename: consumption
-    nodes: [1]
-```
+**Reload**
+
+`reload` submits a past experiment again, from the testbed, with the same duration or a new one (`-d`, minutes) and as soon as possible or at a given date (`-r`, epoch Linux date):
 ``` bash
-$ iotlab-experiment check -f recipes/rpl.yml
-$ iotlab-experiment load -f recipes/rpl.yml # recipes/build/rpl-node.elf
+$ iotlab-experiment reload -i <exp_id>
+$ iotlab-experiment reload -i <exp_id> -d 30
 ```
 
 ### Node command
