@@ -53,7 +53,7 @@ which need the Ubuntu system of NVIDIA
         </tr>
         <tr>
             <th>Raspberry Pi 3</th>
-            <td>Yocto (<code>yocto:dunfell</code>)</td>
+            <td>Yocto (<code>yocto:walnascar</code>)</td>
             <td>other Yocto version of the site, <code>oci</code> where the site offers it</td>
             <td>Debian 13 (trixie)</td>
             <td><code>linux/arm/v7</code></td>
