@@ -74,3 +74,4 @@
     - title: MQTT broker
     - title: MQTT serial bridge
     - title: Leshan broker
+    - title: Local testbed
