@@ -18,7 +18,7 @@ The IETF has created the Constrained Application Protocol (CoAP) which has a cli
 **Important things:**
 
 * Leshan broker is accessible only via IPv6 at **leshan6.iot-lab.info** on port 5683
-* Leshan dashboard is accessible only via IPv4 at **[leshan4.iot-lab.info](http://leshan4.iot-lab.info/)** on port 80
+* Leshan dashboard is accessible only via IPv4 at **[leshan4.iot-lab.info](http://leshan4.iot-lab.info:8080/)** on port 8080
 
 
 ### Register a LwM2M client
@@ -41,4 +41,4 @@ LWM2M Client "testlwm2mclient" started on port 56830
  -> State: STATE_READY
 ```
 
-You can check the registration directly on the [web interface](http://leshan4.iot-lab.info/) of the Leshan server. 
+You can check the registration directly on the [web interface](http://leshan4.iot-lab.info:8080/) of the Leshan server. 
