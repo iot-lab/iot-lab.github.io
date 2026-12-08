@@ -17,7 +17,20 @@ After submitting, you will receive an activation link by email, valid for 24 hou
 
 If you don't have provided a SSH key at registration, you may want to configure your [SSH access]({{ '/docs/getting-started/ssh-access' | relative_url }}) to be able to connect to the different site servers.
 
+To use the CLI tools or the REST API from your scripts, create a personal token: see [Authentication]({{ '/docs/getting-started/authentication' | relative_url }}).
+
 Finally, register implies accepting and respecting the [IoT-LAB Terms of Service]({{ '/docs/getting-started/terms-of-use' | relative_url }})
+
+## Forgotten password
+
+If you forgot your password, reset it in two steps from the [login page](https://www.iot-lab.info/testbed/) of the web portal:
+
+1. Click **Forgot your password?** and enter the email address of your account (the API also accepts your login). The answer is the same whether or not an active account matches, so that nobody can learn from it who has an account.
+2. If an active account matches, you receive an email with a link valid 30 minutes. Open it and choose your new password (same rules as a password change). The link works once: it is refused once the password has changed.
+
+Nothing changes until you choose the new password: if you did not ask for the reset, ignore the email. Once the new password is set, you receive a confirmation email, and all your personal tokens and web portal sessions are revoked (see [Authentication]({{ '/docs/getting-started/authentication' | relative_url }})): log in again and create new tokens.
+
+The requests are limited: 3 emails per account and per hour, and a limited number of requests per client address; over the limit, retry later.
 
 ## User storage
 
