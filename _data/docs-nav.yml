@@ -9,6 +9,7 @@
     - title: Resources
     - title: IPv6
     - title: Workspaces
+    - title: Local testbed
 
 - title: Boards
   pages:
@@ -74,4 +75,3 @@
     - title: MQTT broker
     - title: MQTT serial bridge
     - title: Leshan broker
-    - title: Local testbed
