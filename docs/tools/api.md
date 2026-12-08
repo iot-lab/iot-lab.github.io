@@ -6,7 +6,7 @@ description: This documentation shows you how to get access to the IoT-LAB REST 
 
 ## Access
 
-You need an account on IoT-LAB testbed and the API authentication is based on HTTP Basic Authentication with your credentials (login/password)
+You need an account on IoT-LAB testbed. Authenticate your requests with a personal token in the `Authorization: Bearer <token>` header; HTTP Basic Authentication with your credentials (login/password) is still accepted during the transition. See [Authentication]({{ '/docs/getting-started/authentication' | relative_url }}).
 
 The main endpoint of the REST API is [https://www.iot-lab.info/api](https://www.iot-lab.info/api)
 

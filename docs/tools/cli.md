@@ -28,20 +28,45 @@ We highly recommend you to follow the [getting started tutorial](/tutorials/gett
 
 ### Auth command
 
-If you don't want to specify your credentials everytime you launch a command (login/password) you can store your credentials only once.
+If you don't want to specify your credentials everytime you launch a command, store them once. With your login, `iotlab-auth` asks your password, creates a personal token of the REST API and stores it in the file `~/.iotlabrc` of your home directory (readable by you only) instead of the password:
 
 ``` bash
 $ iotlab-auth -u <login>
 ```
 
-Don't forget that you must repeat this step from each computer or IoT-LAB SSH frontend where you will use CLI tools.
+Don't forget that you must repeat this step from each computer or IoT-LAB SSH frontend where you will use CLI tools. Each one gets its own token, named after the machine (`frontend <site>` on an SSH frontend), that you can revoke alone. Personal tokens, their scopes and their expiry are described in [Authentication]({{ '/docs/getting-started/authentication' | relative_url }}).
+
+Choose the name, the scopes and the expiry of the token (default: the name of the machine, the scopes `read,experiments,profiles,firmwares,streaming`, 1 year):
+
+``` bash
+$ iotlab-auth -u <login> --name ci --scopes read,experiments --expires 30d
+```
+
+`--expires` takes `7d`, `30d`, `90d`, `1y`, a date `YYYY-MM-DD` (the token expires at the end of that day, UTC) or `never`. The CLI tools warn you when the stored token expires within 30 days.
+
+Store a token created in the web portal (**Access tokens** tab of your account) instead: it is asked without echo, or read from the standard input with `-`:
+
+``` bash
+$ iotlab-auth --token
+$ echo "$TOKEN" | iotlab-auth --token -
+```
+
+List your personal tokens, revoke one by its id, or revoke the stored token and remove `~/.iotlabrc` (the first two ask your password):
+
+``` bash
+$ iotlab-auth --list-tokens
+$ iotlab-auth --revoke <id>
+$ iotlab-auth --logout
+```
+
+The `IOTLAB_TOKEN` environment variable, when set, overrides `~/.iotlabrc`. On an API without personal tokens, `iotlab-auth -u <login>` stores your password, as before. Personal tokens need iotlabcli 3.5.0 or later; `~/.iotlabrc` keeps its format, so older versions sharing it keep working.
 
 You can also add a SSH key to your account with the following command:
 ```bash
 iotlab-auth --add-ssh-key
 ```
 
-It will use `~/.ssh/id_rsa.pub` as default, but you can specify the identity file to use with the `-i` option.
+It will use `~/.ssh/id_rsa.pub` as default, but you can specify the identity file to use with the `-i` option. With a stored token, it asks your password: adding a key needs a right that a token has only on request.
 
 ### Status command
 
