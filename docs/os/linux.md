@@ -60,22 +60,6 @@ which need the Ubuntu system of NVIDIA
             <td>no</td>
         </tr>
         <tr>
-            <th>Raspberry Pi 4</th>
-            <td><code>fitiotlab/iot-lab-open-linux-iotlab</code></td>
-            <td>your own image</td>
-            <td>Debian 13 (trixie)</td>
-            <td><code>linux/arm/v7</code></td>
-            <td>yes</td>
-        </tr>
-        <tr>
-            <th>Raspberry Pi 5</th>
-            <td><code>fitiotlab/iot-lab-open-linux-iotlab</code></td>
-            <td>your own image</td>
-            <td>Debian 13 (trixie)</td>
-            <td><code>linux/arm64</code></td>
-            <td>yes</td>
-        </tr>
-        <tr>
             <th>NVIDIA Jetson Nano</th>
             <td><code>fitiotlab/iot-lab-open-linux-jetson-nano</code></td>
             <td>your own image</td>
@@ -146,8 +130,8 @@ filesystem come from the same image, so that the kernel modules match.
   `oci:<reference>` if your Docker Hub repository is named `oci` or
   `yocto`.
 - At the end of the experiment the nodes go back to their default image.
-- The Raspberry Pi 4 and 5 and the Jetson nodes boot their OCI image, or
-  your own image with `oci:<reference>`.
+- The Jetson nodes boot their OCI image, or your own image with
+  `oci:<reference>`.
 
 ## Root filesystem of the nodes
 
@@ -217,8 +201,7 @@ goes through a first one.
           </tr>
       </thead>
       <tbody>
-          <tr><th>IoT-LAB A8-M3, Raspberry Pi 4</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.4</code></td><td><code>linux/arm/v7</code></td></tr>
-          <tr><th>Raspberry Pi 5</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>IoT-LAB A8-M3, Raspberry Pi 3</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.4</code></td><td><code>linux/arm/v7</code></td></tr>
           <tr><th>NVIDIA Jetson Nano</th><td><code>fitiotlab/iot-lab-open-linux-jetson-nano:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
           <tr><th>NVIDIA Jetson Orin</th><td><code>fitiotlab/iot-lab-open-linux-jetson-orin:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
       </tbody>

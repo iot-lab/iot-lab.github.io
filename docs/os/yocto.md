@@ -6,8 +6,9 @@ group: os
 The Yocto images stay in IoT-LAB beside the OCI images: the gateways of the
 nodes boot one (chosen by the IoT-LAB team), and the IoT-LAB A8-M3 and
 Raspberry Pi 3 open Linux nodes boot the Yocto image of the site by default.
-For each experiment you choose a Yocto version of the site
-(`image=yocto:<distro>`) or an OCI image (`image=oci`,
+Two Yocto versions are supported: **walnascar** (Yocto 5.2, the default) and
+**dunfell** (Yocto 3.1). For each experiment you choose a Yocto version of
+the site (`image=yocto:<distro>`) or an OCI image (`image=oci`,
 `image=oci:<reference>`): see
 [Image of an experiment]({{ site.baseurl }}{% link docs/os/linux.md %}#image-of-an-experiment).
 {:.alert .alert-info}
