@@ -97,15 +97,15 @@ the experiment. Put what you want to keep in `/root/shared`, your
 
 ## When the image is not booted
 
-If `hello-iotlab` is not found, the nodes booted the default IoT-LAB
-image. The reason is in the files of the experiment, on the frontend:
+If `hello-iotlab` is not found, the nodes booted the IoT-LAB OCI image
+of the site (`image=oci`) instead of yours. The reason is in the files of the experiment, on the frontend:
 
 ```bash
 cat ~/.iot-lab/<experiment id>/log/user-image.log
 ```
 
 Common causes: a private repository, an image too large (4 GB to download,
-8 GB unpacked), another platform than `linux/arm/v7`, or another `FROM`
+6 GB unpacked), another platform than `linux/arm/v7`, or another `FROM`
 image than the IoT-LAB base image of the node type.
 
 ## Other node types

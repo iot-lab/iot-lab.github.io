@@ -248,15 +248,16 @@ the nodes. The pull is part of the start: a large image makes it longer.
 ### Limits
 
 - 4 GB to download (compressed layers), 6 GB unpacked: a larger image is
-  refused, the nodes boot their default image, and
-  `user-image.log` gives its size, e.g.
-  `<node>: image <reference> too large (6.20 GB, at most 6.00 GB), default image used`.
+  refused, the nodes boot the IoT-LAB OCI image of the site (as with
+  `image=oci`), and `user-image.log` gives its size, e.g.
+  `<node>: image <reference> too large (6.20 GB, at most 6.00 GB), IoT-LAB OCI image used`.
 - Your writes on the nodes count in the 10 GB disk of the experiment
   ([Root filesystem of the nodes](#root-filesystem-of-the-nodes)).
 - Public images of Docker Hub only.
-- The nodes boot the default IoT-LAB image when your image is refused:
-  too large, without the label, for another platform, or a node type that
-  can't boot an image. The reason is in
+- The nodes boot the IoT-LAB OCI image of the site (as with `image=oci`)
+  when your image is not booted: too large, without the label, for another
+  platform, or pull failed; a node type for which the site doesn't offer
+  `oci` boots its default image instead. The reason is in
   `~/.iot-lab/<experiment id>/log/user-image.log`.
 - An image built on another version of the IoT-LAB image than the site's
   is not booted either: check the label (one version per platform of the
@@ -276,7 +277,8 @@ monitoring data (`consumption/`, `radio/`, `sniffer/`):
   OCI image (the Yocto images keep it in memory), copied at the end of the
   experiment, read it with
   `journalctl -D ~/.iot-lab/<experiment id>/journal/<node>/<machine id>`;
-- `log/user-image.log`: the pull of your image, or why the default image
-  was booted instead of the image of the experiment;
+- `log/user-image.log`: the pull of your image, or why the IoT-LAB OCI
+  image (or the default image) was booted instead of the image of the
+  experiment;
 - `log/<node>.log`: the power and boot events of the Raspberry Pi and
   Jetson nodes.
