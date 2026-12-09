@@ -80,7 +80,7 @@ which need the Ubuntu system of NVIDIA
 
 The OCI images are on [Docker Hub](https://hub.docker.com/u/fitiotlab).
 Their version is the `org.iot-lab.linux-base.version` label; the sites run
-version `1.0.4`. The default image and the images offered can differ
+version `1.0.5`. The default image and the images offered can differ
 between sites: `iotlab-status --images --site <site>` lists the Yocto
 versions of a site and the default of each node type
 ([Image of an experiment](#image-of-an-experiment)).
@@ -174,10 +174,10 @@ without activity.
 
 ## Docker
 
-The Raspberry Pi and Jetson images run a Docker daemon. Each node gets an
-empty 16 GB disk for it (`/var/lib/docker`), created at the start of the
-experiment and removed at its end: the images you pull or build on a node
-are not kept for the next experiment. The A8-M3 nodes don't run Docker.
+The Jetson images run a Docker daemon. Each node gets an empty 16 GB disk
+for it (`/var/lib/docker`), created at the start of the experiment and
+removed at its end: the images you pull or build on a node are not kept for
+the next experiment. The A8-M3 and Raspberry Pi 3 nodes don't run Docker.
 
 ## Your own image
 
@@ -201,9 +201,9 @@ goes through a first one.
           </tr>
       </thead>
       <tbody>
-          <tr><th>IoT-LAB A8-M3, Raspberry Pi 3</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.4</code></td><td><code>linux/arm/v7</code></td></tr>
-          <tr><th>NVIDIA Jetson Nano</th><td><code>fitiotlab/iot-lab-open-linux-jetson-nano:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
-          <tr><th>NVIDIA Jetson Orin</th><td><code>fitiotlab/iot-lab-open-linux-jetson-orin:1.0.4</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>IoT-LAB A8-M3, Raspberry Pi 3</th><td><code>fitiotlab/iot-lab-open-linux-base:1.0.5</code></td><td><code>linux/arm/v7</code></td></tr>
+          <tr><th>NVIDIA Jetson Nano</th><td><code>fitiotlab/iot-lab-open-linux-jetson-nano:1.0.5</code></td><td><code>linux/arm64</code></td></tr>
+          <tr><th>NVIDIA Jetson Orin</th><td><code>fitiotlab/iot-lab-open-linux-jetson-orin:1.0.5</code></td><td><code>linux/arm64</code></td></tr>
       </tbody>
   </table>
 
@@ -213,7 +213,7 @@ goes through a first one.
   packages your experiment needs.
 
   ```docker
-  FROM fitiotlab/iot-lab-open-linux-base:1.0.4
+  FROM fitiotlab/iot-lab-open-linux-base:1.0.5
   RUN apt-get update \
       && apt-get install -y --no-install-recommends htop tcpdump \
       && rm -rf /var/lib/apt/lists/*
